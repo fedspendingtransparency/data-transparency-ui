@@ -9,6 +9,34 @@ import autoprefixer from 'autoprefixer';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+// Runtime packages that consumers install themselves (dependencies/peerDependencies).
+// Keep them out of the bundle to avoid shipping duplicate copies.
+const externalDeps = [
+    /^react(-dom)?(\/.+)?$/,
+    /^lodash(-es)?(\/.+)?$/,
+    /^@fortawesome\/.+$/,
+    'accounting',
+    'classnames',
+    'prop-types',
+    'react-transition-group'
+];
+
+// Babel options shared by the build and the dependency optimizer.
+// JSX syntax/transform, class properties, optional chaining and object spread
+// are already covered by @babel/preset-react and @babel/preset-env.
+const reactOptions = {
+    babel: {
+        plugins: [
+            'babel-plugin-react-compiler',
+            '@babel/plugin-transform-runtime'
+        ],
+        presets: ['@babel/preset-react', '@babel/preset-env'],
+        // Don't read babel.config.js (that file is only used by Jest)
+        babelrc: false,
+        configFile: false
+    }
+};
+
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 
@@ -38,20 +66,9 @@ export default defineConfig({
         rolldownOptions: {
             input: "./index.js",
             plugins: [
-                esmExternalRequirePlugin({
-                    external: [/^react(-dom)?(\/.+)?$/]
-                }),
-                esmExternalRequirePlugin({
-                    external: [/^lodash(-es)?(\/.+)?$/]
-                }),
-                esmExternalRequirePlugin({
-                    external: ["accounting"]
-                }),
-                esmExternalRequirePlugin({
-                    external: ["prop-types"]
-                })
+                esmExternalRequirePlugin({ external: externalDeps })
             ],
-            external: ['react', 'react-dom', 'lodash-es', 'accounting', 'prop-types'],
+            external: externalDeps,
             output: {
                 globals: {
                     react: 'React',
@@ -59,6 +76,13 @@ export default defineConfig({
                     'prop-types': 'PropTypes',
                     accounting: 'accounting',
                     'react-dom': 'ReactDOM',
+                    classnames: 'classNames',
+                    'react-transition-group': 'ReactTransitionGroup',
+                    'react/jsx-runtime': 'jsxRuntime',
+                    '@fortawesome/react-fontawesome': 'FontAwesomeReact',
+                    '@fortawesome/free-solid-svg-icons': 'FontAwesomeFreeSolid',
+                    '@fortawesome/free-regular-svg-icons': 'FontAwesomeFreeRegular',
+                    '@fortawesome/free-brands-svg-icons': 'FontAwesomeFreeBrands',
                 }
             }
         },
@@ -75,45 +99,11 @@ export default defineConfig({
                 extensions: ['.js', '.jsx']
             },
             plugins: [
-                react({
-                    babel: {
-                        // Add your custom Babel plugins here
-                        plugins: [
-                            'babel-plugin-react-compiler', // Example: For React 19 optimization,
-                            "@babel/plugin-syntax-jsx",
-                            "@babel/plugin-transform-runtime",
-                            "@babel/plugin-transform-object-rest-spread",
-                            "@babel/plugin-transform-class-properties",
-                            "@babel/plugin-transform-optional-chaining",
-                            ["@babel/plugin-transform-react-jsx", { pragmaFrag: "React.Fragment" }]
-                        ],
-                        presets: ["@babel/preset-react", "@babel/preset-env"],
-                        // Set to true if you want Vite to read your root .babelrc file
-                        babelrc: false,
-                        configFile: false
-                    }
-                })]
+                react(reactOptions)]
         }
     },
     plugins: [
-        react({
-            babel: {
-                // Add your custom Babel plugins here
-                plugins: [
-                    'babel-plugin-react-compiler', // Example: For React 19 optimization,
-                    "@babel/plugin-syntax-jsx",
-                    "@babel/plugin-transform-runtime",
-                    "@babel/plugin-transform-object-rest-spread",
-                    "@babel/plugin-transform-class-properties",
-                    "@babel/plugin-transform-optional-chaining",
-                    ["@babel/plugin-transform-react-jsx", { pragmaFrag: "React.Fragment" }]
-                ],
-                presets: ["@babel/preset-react", "@babel/preset-env"],
-                // Set to true if you want Vite to read your root .babelrc file
-                babelrc: false,
-                configFile: false
-            }
-        })
+        react(reactOptions)
     ],
     test: {
         projects: [{

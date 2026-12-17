@@ -61,7 +61,6 @@
     "@vitejs/plugin-react": "^6.2.1",
     "@vitest/browser-playwright": "^5.1.0",
     "autoprefixer": "^10.5.1",
-    "babel-plugin-module-resolver": "^5.0.3",
     "babel-plugin-react-compiler": "^1.0.0",
     "eslint": "^8.19.0",
     "eslint-config-airbnb": "^19.0.4",
@@ -128,9 +127,7 @@
   },
   "browserslist": [
     "last 2 versions",
-    "ie 6-8",
-    "Firefox > 20",
-    "iOS 7"
+    "not dead"
   ],
   "eslintConfig": {
     "extends": [
