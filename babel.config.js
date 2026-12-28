@@ -6,12 +6,6 @@ const presets = [
 ];
 
 const plugins = [
-    [
-        "module-resolver",
-        {
-            root: ["src/js"]
-        }
-    ],
     "@babel/plugin-transform-runtime"
 ];
 
