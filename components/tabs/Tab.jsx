@@ -11,8 +11,10 @@ import { createOnKeyDownHandler } from '../../helpers/keyboardEventsHelper';
 import { formatNumber } from '../../helpers/moneyFormatter';
 
 const propTypes = {
+    // plain text: the tab's accessible name ("Show <label>"), title and tooltip. Always required, even with labelContent
     label: PropTypes.string.isRequired,
     internal: PropTypes.string,
+    // optional markup shown in place of the label text (for example an icon beside the text)
     labelContent: PropTypes.element,
     active: PropTypes.bool,
     enabled: PropTypes.bool,
@@ -48,7 +50,7 @@ const Tab = (props) => {
                 disabled={!props.enabled}>
                 <div className="usa-dt-tab__content">
                     <div className="usa-dt-tab__label">
-                        <div className="usa-dt-tab__label-text">{props.label}</div>
+                        <div className="usa-dt-tab__label-text">{props.labelContent || props.label}</div>
                         {props.count >= 0 && (
                             <div aria-label={`Count of ${formatNumber(props.count)} for ${props.label}`} className={`count${props.active ? ' active' : ''}`}>
                                 {formatNumber(props.count)}

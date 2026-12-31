@@ -1,0 +1,5 @@
+import{n,r}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./react-DDri-pVZ.js";import{t as e}from"./jsx-runtime-CKGfaFLx.js";import{i,n as a,r as o,t as s}from"./FlexGridRow-BfqO6FOq.js";import{n as c,t as l}from"./CardButton-B53pqD6r.js";var u=r({Default:()=>m,__namedExportsOrder:()=>h,default:()=>f}),d,f,p,m,h;function g(){return(g=n((()=>{c(),i(),a(),t(),d=e(),f={title:`General/Cards/CardButton`,component:l,tags:[`autodocs`,`!dev`]},p=n=>d.jsx(s,{hasGutter:!0,gutterSize:`lg`,children:d.jsx(o,{desktop:4,tablet:2,mobile:1,children:d.jsx(l,{...n})})}),m=p.bind({}),h=[`Default`],m.parameters={...m.parameters,docs:{...m.parameters?.docs,source:{originalSource:`args => <FlexGridRow hasGutter gutterSize="lg">\r
+    <FlexGridCol desktop={4} tablet={2} mobile={1}>\r
+      <CardButton {...args}></CardButton>\r
+    </FlexGridCol>\r
+  </FlexGridRow>`,...m.parameters?.docs?.source}}}})))()}export{u as n,g as r,m as t};

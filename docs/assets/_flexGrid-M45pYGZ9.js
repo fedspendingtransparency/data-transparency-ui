@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";var t;function e(){return(e=n((()=>{t=n=>n.map(n=>n&&n.trim()).filter(n=>n).join(` `)})))()}function r(){return(r=n((()=>{})))()}export{t as n,e as r,r as t};

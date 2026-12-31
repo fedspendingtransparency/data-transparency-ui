@@ -1,0 +1,1 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";var t;function e(){return(e=n((()=>{t=(n,t=[],e=[13,32])=>r=>{e.includes(r.keyCode)&&n(...t)}})))()}export{e as n,t};

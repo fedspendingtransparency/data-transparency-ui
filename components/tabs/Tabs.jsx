@@ -12,6 +12,7 @@ import '../../styles/components/_tabs.scss';
 const propTypes = {
     types: PropTypes.arrayOf(PropTypes.shape({
         label: PropTypes.string.isRequired,
+        labelContent: PropTypes.element,
         internal: PropTypes.string.isRequired,
         count: PropTypes.number,
         disabled: PropTypes.bool,
