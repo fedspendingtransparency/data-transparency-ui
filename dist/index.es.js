@@ -2609,8 +2609,10 @@ var lo = {
 	});
 };
 $.propTypes = lo;
+// helpers/nodeTextHelper.js
+var uo = (e) => typeof e == "string" || typeof e == "number" ? String(e) : Array.isArray(e) ? e.map(uo).join(" ") : s.isValidElement(e) ? uo(e.props?.children) : "", 
 // components/cards/CardButton.jsx
-var uo = {
+es = {
 	link: e.string,
 	govLink: e.bool,
 	onlyPerformAction: e.bool,
@@ -2620,16 +2622,16 @@ var uo = {
 	customClassName: e.string,
 	children: e.oneOfType([e.string, e.object]),
 	disabled: e.bool
-}, es = ({ link: e, govLink: t, onlyPerformAction: n = !1, action: r, text: i, variant: a = "secondary", customClassName: o = "", children: s, backgroundColor: c, buttonSize: l, textAlignment: u, disabled: d = !1 }) => {
-	let f = {
+}, ts = ({ link: e, govLink: t, onlyPerformAction: n = !1, action: r, text: i, variant: a = "secondary", customClassName: o = "", children: s, backgroundColor: c, buttonSize: l, textAlignment: u, disabled: d = !1 }) => {
+	let f = ((e) => uo(e).replace(/\s+/g, " ").trim())(i || s), p = {
 		primary: "primary",
 		secondary: "secondary",
 		text: "text"
-	}, p = {
+	}, m = {
 		primary: "card__button--primary",
 		secondary: "card__button--secondary ",
 		text: "card__button--borderless"
-	}, m = (e) => {
+	}, h = (e) => {
 		if (typeof e != "string" || !/^\/(?![/\\])/.test(e)) return null;
 		try {
 			let t = new URL(e, window.location.origin);
@@ -2637,26 +2639,26 @@ var uo = {
 		} catch {
 			return null;
 		}
-	}, h = () => {
-		let t = e ? m(e) || ao(e) : null;
+	}, g = () => {
+		let t = e ? h(e) || ao(e) : null;
 		t && (window.location.href = t), r && r();
-	}, g = (e) => {
-		e.key === "Enter" && h();
 	}, _ = (e) => {
+		e.key === "Enter" && g();
+	}, v = (e) => {
 		e.key === "Enter" && r && r();
-	}, v = () => {
-		h();
+	}, y = () => {
+		g();
 	};
 	return n === !0 ? /* @__PURE__ */ b("div", {
 		className: "card__button",
 		children: /* @__PURE__ */ b($, {
 			additionalClassnames: o,
-			onKeyUp: (e) => _(e),
+			onKeyUp: (e) => v(e),
 			onClick: r,
 			copy: i || s,
-			buttonTitle: i || s,
+			buttonTitle: f,
 			buttonSize: "md",
-			buttonType: f[a] === void 0 ? "secondary" : f[a],
+			buttonType: p[a] === void 0 ? "secondary" : p[a],
 			backgroundColor: "light",
 			textAlignment: "center",
 			disabled: d
@@ -2664,43 +2666,41 @@ var uo = {
 	}) : /* @__PURE__ */ b("div", {
 		className: "card__button",
 		children: t ? /* @__PURE__ */ b("div", {
-			className: `card__button--secondary ${p[a]}`,
+			className: `card__button--secondary ${m[a]}`,
 			children: /* @__PURE__ */ b($, {
-				"aria-label": `${i}`,
 				tabIndex: "0",
 				additionalClassnames: o,
-				onClick: v,
-				onKeyUp: (e) => g(e),
+				onClick: y,
+				onKeyUp: (e) => _(e),
 				copy: i || s,
-				buttonTitle: i || s,
+				buttonTitle: f,
 				buttonSize: l,
 				textAlignment: u,
-				buttonType: f[a] === void 0 ? "secondary" : f[a],
+				buttonType: p[a] === void 0 ? "secondary" : p[a],
 				backgroundColor: c,
 				disabled: d
 			})
 		}) : /* @__PURE__ */ b("div", {
-			className: `${p[a]}`,
+			className: `${m[a]}`,
 			children: /* @__PURE__ */ b($, {
-				"aria-label": `${i}`,
 				tabIndex: "0",
 				additionalClassnames: o,
-				onClick: v,
-				onKeyUp: (e) => g(e),
+				onClick: y,
+				onKeyUp: (e) => _(e),
 				copy: i || s,
-				buttonTitle: i || s,
+				buttonTitle: f,
 				buttonSize: l,
 				textAlignment: u,
-				buttonType: f[a] === void 0 ? "secondary" : f[a],
+				buttonType: p[a] === void 0 ? "secondary" : p[a],
 				backgroundColor: c,
 				disabled: d
 			})
 		})
 	});
 };
-es.propTypes = uo;
+ts.propTypes = es;
 // components/NewPicker.jsx
-var ts = {
+var ns = {
 	size: e.oneOf([
 		"sm",
 		"md",
@@ -2737,7 +2737,7 @@ var ts = {
 	parentWidth: e.number,
 	infoSection: e.bool,
 	infoSectionContent: e.string
-}, ns = (e, t, n) => e.name === n ? -1 : t.name === n ? 1 : e.name < t.name ? -1 : +(e.name > t.name), rs = ({ size: e, label: t = "", children: n, leftIcon: r, enabled: s, id: c = "", options: l, selectedOption: u, dropdownClassname: d = "", buttonClassname: f = "", minTextWidth: p = "", classname: m = "", sortFn: h = ns, parentWidth: g, infoSection: y = !1, infoSectionContent: S = "" }) => {
+}, rs = (e, t, n) => e.name === n ? -1 : t.name === n ? 1 : e.name < t.name ? -1 : +(e.name > t.name), is = ({ size: e, label: t = "", children: n, leftIcon: r, enabled: s, id: c = "", options: l, selectedOption: u, dropdownClassname: d = "", buttonClassname: f = "", minTextWidth: p = "", classname: m = "", sortFn: h = rs, parentWidth: g, infoSection: y = !1, infoSectionContent: S = "" }) => {
 	let C = a(null), w = a(null), [T, E] = o(!1), [D, O] = o(s || !1), k = "usa-dt-picker__button-icon--svg", A = y ? "310px" : "initial", j = (e) => {
 		e.preventDefault(), E(!T);
 	}, M = (e) => {
@@ -2836,5 +2836,5 @@ var ts = {
 		})]
 	});
 };
-rs.propTypes = ts;
-export { $ as Button, no as CardBody, es as CardButton, eo as CardContainer, co as CardHero, ri as Carousel, or as ComingSoon, di as DownloadIconButton, q as ErrorMessage, ra as FiscalYearPicker, ua as FlexGridCol, ca as FlexGridContainer, la as FlexGridRow, K as GenericMessage, ur as InformationBoxes, J as LoadingMessage, rs as NewPicker, lt as NoResultsMessage, li as PageHeader, ce as Pagination, W as Picker, it as QuarterPicker, ot as SearchBar, dr as SectionHeader, ti as SectionWrapper, oa as ShareIcon, cn as Table, ar as Tabs, er as TooltipComponent, X as TooltipWrapper, et as useCumulativeQuarterPicker, sa as useDynamicStickyClass };
+is.propTypes = ns;
+export { $ as Button, no as CardBody, ts as CardButton, eo as CardContainer, co as CardHero, ri as Carousel, or as ComingSoon, di as DownloadIconButton, q as ErrorMessage, ra as FiscalYearPicker, ua as FlexGridCol, ca as FlexGridContainer, la as FlexGridRow, K as GenericMessage, ur as InformationBoxes, J as LoadingMessage, is as NewPicker, lt as NoResultsMessage, li as PageHeader, ce as Pagination, W as Picker, it as QuarterPicker, ot as SearchBar, dr as SectionHeader, ti as SectionWrapper, oa as ShareIcon, cn as Table, ar as Tabs, er as TooltipComponent, X as TooltipWrapper, et as useCumulativeQuarterPicker, sa as useDynamicStickyClass };
