@@ -1,0 +1,6 @@
+import{n}from"./rolldown-runtime-Dxh6kD9_.js";import{t}from"./react-DDri-pVZ.js";import{t as e}from"./jsx-runtime-CKGfaFLx.js";import{n as r,t as i}from"./FlexGridContainer-BUaIb_xF.js";var a,o,s,c;function l(){return(l=n((()=>{t(),r(),a=e(),o={title:`Layout/Flex Grid/Flex Grid Container`,component:i,tags:[`autodocs`]},s=n=>a.jsxs(`div`,{className:`story-flex-grid`,children:[a.jsx(`div`,{className:`story-flex-grid-heading`,children:`Visual Example`}),a.jsx(i,{...n,children:`container`})]}),s.args={className:``},s.__docgenInfo={description:``,methods:[],displayName:`DefaultFlexGridContainer`},c=[`DefaultFlexGridContainer`],s.parameters={...s.parameters,docs:{...s.parameters?.docs,source:{originalSource:`args => <div className="story-flex-grid">\r
+    <div className="story-flex-grid-heading">Visual Example</div>\r
+    <FlexGridContainer {...args}>\r
+      container\r
+  </FlexGridContainer>\r
+  </div>`,...s.parameters?.docs?.source}}}})))()}l();export{s as DefaultFlexGridContainer,c as __namedExportsOrder,o as default};

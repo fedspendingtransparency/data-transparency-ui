@@ -1,5 +1,5 @@
-import e, { cloneElement as t, createElement as n, useCallback as r, useEffect as i, useRef as a, useState as o } from "react";
-import s, { oneOf as c, oneOfType as l, shape as u } from "prop-types";
+import s, { cloneElement as c, createElement as l, useCallback as u, useEffect as i, useRef as a, useState as o } from "react";
+import e, { oneOf as t, oneOfType as n, shape as r } from "prop-types";
 import d from "accounting";
 import { debounce as f, range as p, startCase as m, throttle as h, union as g, uniqueId as _ } from "lodash-es";
 import { FontAwesomeIcon as v } from "@fortawesome/react-fontawesome";
@@ -19,7 +19,7 @@ var F = {
 		zero: "%s%v"
 	}
 }, I = {
-	TRILLION: 0xe8d4a51000,
+	TRILLION: 1e12,
 	BILLION: 1e9,
 	MILLION: 1e6,
 	THOUSAND: 1e3
@@ -33,10 +33,10 @@ var F = {
 	BILLION: "billion",
 	MILLION: "million",
 	THOUSAND: "thousand"
-}, z = (e) => d.formatMoney(e, F), B = (e, t) => {
+}, z = (e, t) => {
 	let n = Object.assign({}, F, { precision: t });
 	return d.formatMoney(e, n);
-}, ee = (e) => {
+}, B = (e) => {
 	let t = Math.abs(e), n = 1, r = "", i = "";
 	return t >= I.TRILLION ? (n = I.TRILLION, r = L.TRILLION, i = R.TRILLION) : t >= I.BILLION ? (n = I.BILLION, r = L.BILLION, i = R.BILLION) : t >= I.MILLION ? (n = I.MILLION, r = L.MILLION, i = R.MILLION) : t >= I.THOUSAND && (n = I.THOUSAND, r = L.THOUSAND, i = R.THOUSAND), {
 		unit: n,
@@ -52,19 +52,23 @@ var F = {
 		precision: t
 	});
 	return d.formatMoney(e, n);
-}, te = (e, t, n) => {
+}, 
+// helpers/paginationHelper.js
+ee = (e, t, n) => {
 	let r = (e - 1) * t + 1, i = e * t;
 	return e === Math.ceil(n / t) && (i = n), {
 		start: r,
 		end: i
 	};
-}, ne = {
-	changePage: s.func.isRequired,
-	totalItems: s.number.isRequired,
-	currentPage: s.number.isRequired,
-	pageSize: s.number.isRequired,
-	hideLast: s.bool
-}, re = class extends e.Component {
+}, 
+// components/pagination/Pager.jsx
+te = {
+	changePage: e.func.isRequired,
+	totalItems: e.number.isRequired,
+	currentPage: e.number.isRequired,
+	pageSize: e.number.isRequired,
+	hideLast: e.bool
+}, ne = class extends s.Component {
 	getPager() {
 		let { totalItems: e, currentPage: t, pageSize: n, changePage: r, hideLast: i } = this.props, a = Math.ceil(e / n), o, s, c = /* @__PURE__ */ b("li", {
 			className: "pager__ellipsis",
@@ -89,7 +93,7 @@ var F = {
 				children: H(a, 0)
 			})
 		});
-		a < 5 ? (o = 1, s = a, c = "", l = "", u = "", d = "") : (o = t - 1, s = t + 1, t < 4 ? (c = "", u = "", t === 1 ? (o = t, s = t + 2) : t === 3 && (o = 1, s = 4)) : t > a - 3 && (l = "", d = "", t === a ? (o = t - 2, s = t) : t === a - 2 && (o = t - 1, s = a)));
+		a < 5 ? (o = 1, s = a, d = u = l = c = "") : (o = t - 1, s = t + 1, t < 4 ? (u = c = "", t === 1 ? (o = t, s = t + 2) : t === 3 && (o = 1, s = 4)) : t > a - 3 && (d = l = "", t === a ? (o = t - 2, s = t) : t === a - 2 && (o = t - 1, s = a)));
 		let f = (t - 1) * n, m = Math.min(f + (n - 1), e - 1), h = p(o, s + 1);
 		return {
 			totalPages: a,
@@ -152,14 +156,14 @@ var F = {
 		});
 	}
 };
-re.propTypes = ne;
+ne.propTypes = te;
 // components/pagination/LimitSelector.jsx
-var ie = {
-	changeLimit: s.func.isRequired,
-	pageSize: s.number,
-	limitList: s.arrayOf(s.number),
-	label: s.string
-}, ae = ({ changeLimit: e, pageSize: t = 10, limitList: n = [
+var re = {
+	changeLimit: e.func.isRequired,
+	pageSize: e.number,
+	limitList: e.arrayOf(e.number),
+	label: e.string
+}, ie = ({ changeLimit: e, pageSize: t = 10, limitList: n = [
 	10,
 	25,
 	50,
@@ -182,13 +186,13 @@ var ie = {
 		})]
 	});
 };
-ae.propTypes = ie;
+ie.propTypes = re;
 // components/pagination/GoToPage.jsx
-var oe = {
-	changePage: s.func.isRequired,
-	totalPages: s.number,
-	id: s.string
-}, se = ({ changePage: e, totalPages: t = 1, id: n = "usa-dt-pagination-go-to" }) => {
+var ae = {
+	changePage: e.func.isRequired,
+	totalPages: e.number,
+	id: e.string
+}, oe = ({ changePage: e, totalPages: t = 1, id: n = "usa-dt-pagination-go-to" }) => {
 	let [r, i] = o(""), a = t > 1 ? `1-${t}` : "1", s = () => !(r === "" || parseInt(r, 10) < 1 || parseInt(r, 10) > t), c = (t) => {
 		t.preventDefault(), s() && e(parseInt(r, 10));
 	};
@@ -221,49 +225,49 @@ var oe = {
 		]
 	});
 };
-se.propTypes = oe;
+oe.propTypes = ae;
 // components/pagination/Pagination.jsx
-var ce = {
-	changePage: s.func.isRequired,
-	totalItems: s.number.isRequired,
-	currentPage: s.number,
-	pageSize: s.number,
-	resultsText: s.oneOfType([s.bool, s.element]),
-	limitSelector: s.bool,
-	changeLimit: s.func,
-	goToPage: s.bool,
-	id: s.string,
-	hideLast: s.bool
-}, le = ({ changePage: t, totalItems: n, currentPage: r = 1, pageSize: i = 10, resultsText: a = !1, limitSelector: o = !1, changeLimit: s = () => {}, goToPage: c = !1, id: l, hideLast: u = !1 }) => {
-	let d = Math.ceil(n / i), f = () => {
-		if (e.isValidElement(a)) return a;
-		if (a) {
-			let e = te(r, i, n), t = H(e.start, 0), a = H(e.end, 0), o = H(n, 0);
+var se = {
+	changePage: e.func.isRequired,
+	totalItems: e.number.isRequired,
+	currentPage: e.number,
+	pageSize: e.number,
+	resultsText: e.oneOfType([e.bool, e.element]),
+	limitSelector: e.bool,
+	changeLimit: e.func,
+	goToPage: e.bool,
+	id: e.string,
+	hideLast: e.bool
+}, ce = ({ changePage: e, totalItems: t, currentPage: n = 1, pageSize: r = 10, resultsText: i = !1, limitSelector: a = !1, changeLimit: o = () => {}, goToPage: c = !1, id: l, hideLast: u = !1 }) => {
+	let d = Math.ceil(t / r), f = () => {
+		if (s.isValidElement(i)) return i;
+		if (i) {
+			let e = ee(n, r, t), i = H(e.start, 0), a = H(e.end, 0), o = H(t, 0);
 			return /* @__PURE__ */ b("div", {
 				className: "usa-dt-pagination__totals",
-				children: `${t}-${a} of ${o} results`
+				children: `${i}-${a} of ${o} results`
 			});
 		}
 		return null;
-	}, p = o ? /* @__PURE__ */ b(ae, {
-		changeLimit: s,
-		pageSize: i
-	}) : null, m = c ? /* @__PURE__ */ b(se, {
-		changePage: t,
+	}, p = a ? /* @__PURE__ */ b(ie, {
+		changeLimit: o,
+		pageSize: r
+	}) : null, m = c ? /* @__PURE__ */ b(oe, {
+		changePage: e,
 		totalPages: d,
 		id: l
 	}) : null;
-	return !o && d <= 1 ? null : /* @__PURE__ */ x("div", {
+	return !a && d <= 1 ? null : /* @__PURE__ */ x("div", {
 		className: "usa-dt-pagination",
 		children: [f(), /* @__PURE__ */ x("div", {
 			className: "usa-dt-pagination__wrapper",
 			children: [
 				p,
-				/* @__PURE__ */ b(re, {
-					changePage: t,
-					totalItems: n,
-					currentPage: r,
-					pageSize: i,
+				/* @__PURE__ */ b(ne, {
+					changePage: e,
+					totalItems: t,
+					currentPage: n,
+					pageSize: r,
 					hideLast: u
 				}),
 				m
@@ -271,28 +275,28 @@ var ce = {
 		})]
 	});
 };
-le.propTypes = ce;
+ce.propTypes = se;
 // components/Picker.jsx
-var U = "usa-dt-picker__button-icon--svg", ue = {
-	sortFn: s.func,
-	icon: s.node,
-	selectedOption: s.oneOfType([s.node, s.string]),
-	className: s.string,
-	id: s.string,
-	options: s.arrayOf(s.shape({
-		name: s.oneOfType([s.string, s.node]),
-		value: s.any,
-		onClick: s.func,
-		classNames: s.string
+var U = "usa-dt-picker__button-icon--svg", le = {
+	sortFn: e.func,
+	icon: e.node,
+	selectedOption: e.oneOfType([e.node, e.string]),
+	className: e.string,
+	id: e.string,
+	options: e.arrayOf(e.shape({
+		name: e.oneOfType([e.string, e.node]),
+		value: e.any,
+		onClick: e.func,
+		classNames: e.string
 	})),
-	dropdownDirection: s.oneOf(["left", "right"]),
-	isFixedWidth: s.bool,
-	children: s.node,
-	backgroundColor: s.string,
-	notEnabled: s.bool,
-	buttonClassNames: s.string,
-	pickerListClassNames: s.string
-}, de = (e, t, n) => e.name === n ? -1 : t.name === n ? 1 : e.name < t.name ? -1 : +(e.name > t.name), W = ({ className: e = "", id: t = "", options: n, selectedOption: r, icon: s = null, sortFn: c = de, isFixedWidth: l = !1, children: u, dropdownDirection: d = "right", backgroundColor: f = "#1a4480", notEnabled: p, buttonClassNames: m = "", pickerListClassNames: h = "" }) => {
+	dropdownDirection: e.oneOf(["left", "right"]),
+	isFixedWidth: e.bool,
+	children: e.node,
+	backgroundColor: e.string,
+	notEnabled: e.bool,
+	buttonClassNames: e.string,
+	pickerListClassNames: e.string
+}, ue = (e, t, n) => e.name === n ? -1 : t.name === n ? 1 : e.name < t.name ? -1 : +(e.name > t.name), W = ({ className: e = "", id: t = "", options: n, selectedOption: r, icon: s = null, sortFn: c = ue, isFixedWidth: l = !1, children: u, dropdownDirection: d = "right", backgroundColor: f = "#1a4480", notEnabled: p, buttonClassNames: m = "", pickerListClassNames: h = "" }) => {
 	let g = a(null), S = a(null), [C, w] = o(!1), [T, E] = o({
 		top: 0,
 		width: 0,
@@ -308,7 +312,7 @@ var U = "usa-dt-picker__button-icon--svg", ue = {
 			right: g.current.offsetWidth - (S.current.offsetWidth + S.current.offsetLeft)
 		});
 	};
-	i(() => {
+	return i(() => {
 		T.width !== 0 && l && S.current && S.current.offsetWidth !== T.width && k();
 	}), i(() => {
 		let e = (e) => {
@@ -317,11 +321,7 @@ var U = "usa-dt-picker__button-icon--svg", ue = {
 		return k(), document.addEventListener("click", e), () => {
 			document.removeEventListener("click", e);
 		};
-	}, [C]);
-	let A = (e) => (t) => {
-		e(t), w(!1);
-	};
-	return /* @__PURE__ */ b("div", {
+	}, [C]), /* @__PURE__ */ b("div", {
 		id: t,
 		className: `usa-dt-picker ${e}`,
 		ref: g,
@@ -378,7 +378,9 @@ var U = "usa-dt-picker__button-icon--svg", ue = {
 				})(),
 				children: n.sort(O).map((e) => ({
 					...e,
-					onClick: A(e.onClick)
+					onClick: ((e) => (t) => {
+						e(t), w(!1);
+					})(e.onClick)
 				})).map((e) => /* @__PURE__ */ b("li", {
 					className: `usa-dt-picker__list-item ${e?.classNames ? e.classNames : ""}`,
 					children: /* @__PURE__ */ b("button", {
@@ -398,18 +400,18 @@ var U = "usa-dt-picker__button-icon--svg", ue = {
 		})
 	});
 };
-W.propTypes = ue;
+W.propTypes = le;
 // components/quarterPicker/QuarterButton.jsx
-var fe = {
-	disabled: s.bool,
-	active: s.bool,
-	showPeriods: s.bool,
-	quarter: s.string,
-	handleSelection: s.func,
-	handleHover: s.func,
-	handleBlur: s.func,
-	toggleTooltip: s.func,
-	title: s.string
+var de = {
+	disabled: e.bool,
+	active: e.bool,
+	showPeriods: e.bool,
+	quarter: e.string,
+	handleSelection: e.func,
+	handleHover: e.func,
+	handleBlur: e.func,
+	toggleTooltip: e.func,
+	title: e.string
 }, G = ({ disabled: e, active: t, quarter: n, handleSelection: r, toggleTooltip: i, title: a = "", handleHover: o, handleBlur: s, showPeriods: c = !1 }) => {
 	let l = a || `Q ${n}`, u = () => {
 		e ? i(n) : o(n, c ? "period" : "quarter");
@@ -431,15 +433,15 @@ var fe = {
 		children: l
 	});
 };
-G.propTypes = fe;
+G.propTypes = de;
 // components/quarterPicker/QuarterPicker.jsx
-var pe = (e = []) => {
+var et = (e = []) => {
 	let [t, n] = o(e);
 	return [t, (e) => {
 		let r = parseInt(e, 10), i = t.map((e) => parseInt(e, 10)).filter((e) => e <= r).map((e) => `${e}`);
 		n(i.concat([e]));
 	}];
-}, me = [
+}, tt = [
 	[{
 		title: "1 - 2",
 		id: "2",
@@ -490,19 +492,19 @@ var pe = (e = []) => {
 			id: "12"
 		}
 	]
-], he = (e, t) => t.some((t) => parseInt(t, 10) >= parseInt(e, 10)), ge = {
-	handleSelection: s.func,
-	selectedQuarters: s.arrayOf(s.string),
-	disabledQuarters: s.arrayOf(s.string),
-	selectedPeriods: s.arrayOf(s.string),
-	disabledPeriods: s.arrayOf(s.string),
-	periodsPerQuarter: s.arrayOf(s.arrayOf(s.shape({
-		title: s.string,
-		id: s.string
+], nt = (e, t) => t.some((t) => parseInt(t, 10) >= parseInt(e, 10)), rt = {
+	handleSelection: e.func,
+	selectedQuarters: e.arrayOf(e.string),
+	disabledQuarters: e.arrayOf(e.string),
+	selectedPeriods: e.arrayOf(e.string),
+	disabledPeriods: e.arrayOf(e.string),
+	periodsPerQuarter: e.arrayOf(e.arrayOf(e.shape({
+		title: e.string,
+		id: e.string
 	}))),
-	showPeriods: s.bool,
-	isCumulative: s.bool
-}, _e = ({ handleSelection: e, disabledQuarters: t = [], disabledPeriods: n = [], periodsPerQuarter: r = me, selectedQuarters: i = [], selectedPeriods: a = [], showPeriods: s = !1, isCumulative: c = !1 }) => {
+	showPeriods: e.bool,
+	isCumulative: e.bool
+}, it = ({ handleSelection: e, disabledQuarters: t = [], disabledPeriods: n = [], periodsPerQuarter: r = tt, selectedQuarters: i = [], selectedPeriods: a = [], showPeriods: s = !1, isCumulative: c = !1 }) => {
 	let [l, u] = o(""), [d, f] = o(""), p = (e, t = "quarter") => {
 		t === "quarter" ? f(e) : u(e);
 	}, m = (e = "quarter") => {
@@ -535,7 +537,7 @@ var pe = (e = []) => {
 									quarter: t.id,
 									title: t.title,
 									disabled: n.includes(t.id),
-									active: he(t.id, a) || parseInt(l, 10) >= parseInt(t.id, 10),
+									active: nt(t.id, a) || parseInt(l, 10) >= parseInt(t.id, 10),
 									handleHover: p,
 									handleBlur: m,
 									handleSelection: e,
@@ -550,7 +552,7 @@ var pe = (e = []) => {
 					children: /* @__PURE__ */ b(G, {
 						quarter: h,
 						disabled: t.includes(h),
-						active: c ? he(h, i) || parseInt(d, 10) >= f : i.includes(h) || d === h,
+						active: c ? nt(h, i) || parseInt(d, 10) >= f : i.includes(h) || d === h,
 						handleSelection: e,
 						handleHover: p,
 						handleBlur: m,
@@ -561,22 +563,22 @@ var pe = (e = []) => {
 		})
 	});
 };
-_e.propTypes = ge;
-// helpers/searchBarHelper.js
-var ve = (e, t, n) => !(e && t === e || t && e.length < n), ye = (e, t) => !(!t || e.target.value), be = {
-	onSearch: s.func,
-	minChars: s.number,
-	isDisabled: s.bool,
-	throttleOnChange: s.number,
-	inputTitle: s.string,
-	placeholder: s.string
-}, xe = ({ onSearch: e, minChars: t = 2, isDisabled: n = !1, throttleOnChange: r = 500, inputTitle: i = "Search Input", placeholder: a = "" }) => {
+it.propTypes = rt;
+// components/SearchBar.jsx
+var at = {
+	onSearch: e.func,
+	minChars: e.number,
+	isDisabled: e.bool,
+	throttleOnChange: e.number,
+	inputTitle: e.string,
+	placeholder: e.string
+}, ot = ({ onSearch: e, minChars: t = 2, isDisabled: n = !1, throttleOnChange: r = 500, inputTitle: i = "Search Input", placeholder: a = "" }) => {
 	let [s, c] = o(""), [l, u] = o(""), d = () => {
 		c(""), e(""), u("");
-	}, f = h((e) => ye(e, l) ? d() : c(e.target.value), r), p = () => {
+	}, f = h((e) => ((e, t) => !(!t || e.target.value))(e, l) ? d() : c(e.target.value), r), p = () => {
 		let t = s.trim();
 		e(t), c(t), u(t);
-	}, m = (e) => (e.preventDefault(), ve(s, l, t) ? p() : d()), g = "search";
+	}, m = (e) => (e.preventDefault(), ((e, t, n) => !(e && t === e || t && e.length < n))(s, l, t) ? p() : d()), g = "search";
 	return (s && l === s || l && s.length < t) && (g = "times"), /* @__PURE__ */ x("form", {
 		className: "usa-dt-search-bar",
 		children: [/* @__PURE__ */ b("input", {
@@ -598,13 +600,13 @@ var ve = (e, t, n) => !(e && t === e || t && e.length < n), ye = (e, t) => !(!t 
 		})]
 	});
 };
-xe.propTypes = be;
+ot.propTypes = at;
 // components/messages/GenericMessage.jsx
-var Se = {
-	title: s.string.isRequired,
-	description: s.string,
-	icon: s.object,
-	className: s.string
+var st = {
+	title: e.string.isRequired,
+	description: e.string,
+	icon: e.object,
+	className: e.string
 }, K = ({ icon: e, title: t, description: n, className: r }) => /* @__PURE__ */ x("div", {
 	className: `usda-message${r && ` usda-message_${r}`}`,
 	children: [
@@ -622,15 +624,15 @@ var Se = {
 		})
 	]
 });
-K.propTypes = Se;
+K.propTypes = st;
 // components/messages/ErrorMessage.jsx
-var Ce = { description: s.string }, q = ({ description: e = "Something went wrong while gathering your data." }) => /* @__PURE__ */ b(K, {
+var ct = { description: e.string }, q = ({ description: e = "Something went wrong while gathering your data." }) => /* @__PURE__ */ b(K, {
 	description: e,
 	title: "An error occurred",
 	icon: /* @__PURE__ */ b(v, { icon: "exclamation-triangle" }),
 	className: "error"
 });
-q.propTypes = Ce;
+q.propTypes = ct;
 // components/messages/LoadingMessage.jsx
 var J = ({ loadingText: e = "Gathering your data..." }) => /* @__PURE__ */ b(C, {
 	className: "usda-message usda-message_loading",
@@ -690,18 +692,20 @@ var J = ({ loadingText: e = "Gathering your data..." }) => /* @__PURE__ */ b(C, 
 		})
 	})
 });
-J.propTypes = { loadingText: s.string };
+J.propTypes = { loadingText: e.string };
 // components/messages/NoResultsMessage.jsx
-var we = () => /* @__PURE__ */ b(K, {
+var lt = () => /* @__PURE__ */ b(K, {
 	title: "No Results",
 	description: "No available data to display.",
 	className: "no-results"
-}), Te = {
-	data: s.object,
-	columns: s.array,
-	oddClass: s.string,
-	divider: s.string
-}, Ee = ({ data: e, columns: t, oddClass: n, divider: r }) => {
+}), 
+// components/table/ExpandableRow.jsx
+ut = {
+	data: e.object,
+	columns: e.array,
+	oddClass: e.string,
+	divider: e.string
+}, dt = ({ data: e, columns: t, oddClass: n, divider: r }) => {
 	let [i, a] = o(e.expanded || !1), s = i ? "chevron-down" : "chevron-right", c = t.map(({ title: e }) => e), l = () => {
 		a(!i);
 	}, u = /* @__PURE__ */ b("tr", {
@@ -754,9 +758,9 @@ var we = () => /* @__PURE__ */ b(K, {
 		}, _());
 	})] }) : null] });
 };
-Ee.propTypes = Te;
+dt.propTypes = ut;
 // components/table/TableHeader.jsx
-var De = ({ clickedSort: e, displayName: t, currentSort: n, title: r }) => {
+var en = ({ clickedSort: e, displayName: t, currentSort: n, title: r }) => {
 	let i = n?.field === r && n?.direction === "asc" ? " table-header__icon_active" : "", a = n?.field === r && n?.direction === "desc" ? " table-header__icon_active" : "";
 	return /* @__PURE__ */ x("div", {
 		className: "table-header__sort",
@@ -785,36 +789,36 @@ var De = ({ clickedSort: e, displayName: t, currentSort: n, title: r }) => {
 		})]
 	});
 };
-De.propTypes = {
-	title: s.string.isRequired,
-	displayName: s.oneOfType([s.string, s.element]).isRequired,
-	currentSort: u({
-		direction: c(["asc", "desc"]),
-		field: s.string
+en.propTypes = {
+	title: e.string.isRequired,
+	displayName: e.oneOfType([e.string, e.element]).isRequired,
+	currentSort: r({
+		direction: t(["asc", "desc"]),
+		field: e.string
 	}).isRequired,
-	clickedSort: s.func.isRequired
+	clickedSort: e.func.isRequired
 };
-var Oe = {
-	title: s.string.isRequired,
-	displayName: s.oneOfType([s.string, s.element]).isRequired,
-	currentSort: u({
-		direction: c(["asc", "desc"]),
-		field: s.string
+var tn = {
+	title: e.string.isRequired,
+	displayName: e.oneOfType([e.string, e.element]).isRequired,
+	currentSort: r({
+		direction: t(["asc", "desc"]),
+		field: e.string
 	}),
-	updateSort: s.func,
-	right: s.bool,
-	columnSpan: s.string,
-	rowSpan: s.string,
-	subColumnNames: s.arrayOf(s.oneOfType([s.string, s.object])),
-	className: s.string,
-	icon: s.element,
-	bodyHeader: s.bool,
-	stickyFirstColumn: s.bool,
-	columnWidth: s.number,
-	highlightedColumns: s.object,
-	index: s.number,
-	isMobile: s.bool,
-	isStacked: s.bool
+	updateSort: e.func,
+	right: e.bool,
+	columnSpan: e.string,
+	rowSpan: e.string,
+	subColumnNames: e.arrayOf(e.oneOfType([e.string, e.object])),
+	className: e.string,
+	icon: e.element,
+	bodyHeader: e.bool,
+	stickyFirstColumn: e.bool,
+	columnWidth: e.number,
+	highlightedColumns: e.object,
+	index: e.number,
+	isMobile: e.bool,
+	isStacked: e.bool
 }, Y = ({ title: e, className: t = "", displayName: n = "", currentSort: r, updateSort: i, right: a, columnSpan: o = "1", rowSpan: s, subColumnNames: c = [], icon: l = /* @__PURE__ */ b(y, {}), bodyHeader: u = !1, stickyFirstColumn: d = !1, columnWidth: f, highlightedColumns: p, index: m, isMobile: h = !1, isStacked: g = !1 }) => {
 	let _ = (t, n = e) => {
 		i(n, t.target.value);
@@ -834,8 +838,8 @@ var Oe = {
 				className: "table-header__label",
 				children: [
 					n,
-					l && l,
-					i && !c.length && n && /* @__PURE__ */ b(De, {
+					l,
+					i && !c.length && n && /* @__PURE__ */ b(en, {
 						clickedSort: _,
 						currentSort: r,
 						title: e,
@@ -857,8 +861,8 @@ var Oe = {
 				className: "table-header__label",
 				children: [
 					n,
-					l && l,
-					i && !c.length && n && /* @__PURE__ */ b(De, {
+					l,
+					i && !c.length && n && /* @__PURE__ */ b(en, {
 						clickedSort: _,
 						currentSort: r,
 						title: e,
@@ -869,14 +873,14 @@ var Oe = {
 		})
 	});
 };
-Y.propTypes = Oe;
+Y.propTypes = tn;
 // components/table/MobileRowSlider.jsx
-var ke = {
-	row: s.array,
-	columns: s.array,
-	iValue: s.number,
-	atMaxLevel: s.bool
-}, Ae = (e) => {
+var nn = {
+	row: e.array,
+	columns: e.array,
+	iValue: e.number,
+	atMaxLevel: e.bool
+}, rn = (e) => {
 	let [t, n] = o(!1), r = (e) => {
 		e.stopPropagation(), n(!t);
 	}, i = e.atMaxLevel ? null : /* @__PURE__ */ x("div", {
@@ -938,22 +942,22 @@ var ke = {
 		})]
 	}) : null) || i;
 };
-Ae.propTypes = ke;
+rn.propTypes = nn;
 // components/table/TableData.jsx
-var je = {
-	columns: s.arrayOf(s.object).isRequired,
-	rows: s.arrayOf(l([s.array, s.object])).isRequired,
-	rowHeight: s.number,
-	expandable: s.bool,
-	divider: s.string,
-	onClickHandler: s.func,
-	isMobile: s.bool,
-	atMaxLevel: s.bool,
-	stickyFirstColumn: s.bool,
-	highlightedColumns: s.object,
-	isStacked: s.bool,
-	newMobileView: s.bool
-}, Me = ({ columns: e, rows: t, rowHeight: n, expandable: r, divider: a, onClickHandler: s, isMobile: c, atMaxLevel: l, stickyFirstColumn: u = !1, highlightedColumns: d, isStacked: f, newMobileView: p = !1 }) => {
+var an = {
+	columns: e.arrayOf(e.object).isRequired,
+	rows: e.arrayOf(n([e.array, e.object])).isRequired,
+	rowHeight: e.number,
+	expandable: e.bool,
+	divider: e.string,
+	onClickHandler: e.func,
+	isMobile: e.bool,
+	atMaxLevel: e.bool,
+	stickyFirstColumn: e.bool,
+	highlightedColumns: e.object,
+	isStacked: e.bool,
+	newMobileView: e.bool
+}, on = ({ columns: e, rows: t, rowHeight: n, expandable: r, divider: a, onClickHandler: s, isMobile: c, atMaxLevel: l, stickyFirstColumn: u = !1, highlightedColumns: d, isStacked: f, newMobileView: p = !1 }) => {
 	let [m, h] = o(), g = () => {
 		let e = document.querySelector(".selected-row");
 		e && e.focus();
@@ -1007,7 +1011,7 @@ var je = {
 						}) : t
 					})]
 				}, _());
-			}), /* @__PURE__ */ b("div", { children: /* @__PURE__ */ b(Ae, {
+			}), /* @__PURE__ */ b("div", { children: /* @__PURE__ */ b(rn, {
 				row: t,
 				columns: e,
 				iValue: r,
@@ -1016,7 +1020,7 @@ var je = {
 		}, _()))
 	}) : /* @__PURE__ */ b(y, { children: t.map((t, i) => {
 		let o = i % 2 == 0 ? "" : " usda-table__row_odd";
-		return r ? /* @__PURE__ */ b(Ee, {
+		return r ? /* @__PURE__ */ b(dt, {
 			data: t,
 			oddClass: o,
 			columns: e,
@@ -1058,33 +1062,33 @@ var je = {
 		}, _());
 	}) });
 };
-Me.propTypes = je;
+on.propTypes = an;
 // components/table/Table.jsx
-var Ne = {
-	columns: s.arrayOf(s.object).isRequired,
-	rows: s.arrayOf(l([s.array, s.object])),
-	rowHeight: s.number,
-	headerRowHeight: s.number,
-	currentSort: u({
-		direction: c(["asc", "desc"]),
-		field: s.string
+var sn = {
+	columns: e.arrayOf(e.object).isRequired,
+	rows: e.arrayOf(n([e.array, e.object])),
+	rowHeight: e.number,
+	headerRowHeight: e.number,
+	currentSort: r({
+		direction: t(["asc", "desc"]),
+		field: e.string
 	}),
-	classNames: s.string,
-	updateSort: s.func,
-	expandable: s.bool,
-	divider: s.string,
-	loading: s.bool,
-	error: s.bool,
-	message: s.oneOfType([s.string, s.object]),
-	isStacked: s.bool,
-	screenReaderCaption: s.string,
-	onClickHandler: s.func,
-	isMobile: s.bool,
-	stickyFirstColumn: s.bool,
-	highlightedColumns: s.object,
-	atMaxLevel: s.bool,
-	newMobileView: s.bool
-}, Pe = ({ columns: e, rows: t, rowHeight: n, headerRowHeight: r, currentSort: i, classNames: a = "", updateSort: o, expandable: s, divider: c, loading: l, error: u, message: d, isStacked: f = !1, screenReaderCaption: p, onClickHandler: m, isMobile: h, stickyFirstColumn: v = !1, highlightedColumns: S, atMaxLevel: C = !1, newMobileView: w = !1 }) => {
+	classNames: e.string,
+	updateSort: e.func,
+	expandable: e.bool,
+	divider: e.string,
+	loading: e.bool,
+	error: e.bool,
+	message: e.oneOfType([e.string, e.object]),
+	isStacked: e.bool,
+	screenReaderCaption: e.string,
+	onClickHandler: e.func,
+	isMobile: e.bool,
+	stickyFirstColumn: e.bool,
+	highlightedColumns: e.object,
+	atMaxLevel: e.bool,
+	newMobileView: e.bool
+}, cn = ({ columns: e, rows: t, rowHeight: n, headerRowHeight: r, currentSort: i, classNames: a = "", updateSort: o, expandable: s, divider: c, loading: l, error: u, message: d, isStacked: f = !1, screenReaderCaption: p, onClickHandler: m, isMobile: h, stickyFirstColumn: v = !1, highlightedColumns: S, atMaxLevel: C = !1, newMobileView: w = !1 }) => {
 	let T = f ? "usa-dt-table__stacked" : "", E = e.map((e) => ({
 		name: e.displayName + " (ascending)",
 		value: e.title,
@@ -1109,8 +1113,8 @@ var Ne = {
 	}) }) : !t || t.length === 0 ? /* @__PURE__ */ b("tr", { children: /* @__PURE__ */ b("td", {
 		className: "usda-table__message-cell",
 		colSpan: e.length,
-		children: /* @__PURE__ */ b(we, { description: d })
-	}) }) : /* @__PURE__ */ b(Me, {
+		children: /* @__PURE__ */ b(lt, { description: d })
+	}) }) : /* @__PURE__ */ b(on, {
 		columns: e,
 		rows: t,
 		rowHeight: n,
@@ -1229,31 +1233,31 @@ var Ne = {
 		]
 	})] });
 };
-Pe.propTypes = Ne;
+cn.propTypes = sn;
 // components/infoTooltip/TooltipWrapper.jsx
-var Fe = {
-	className: s.string,
-	children: s.element,
-	tooltipComponent: s.element,
-	tooltipPosition: s.string,
-	wide: s.bool,
-	icon: s.string,
-	width: s.number,
-	controlledProps: s.shape({
-		isControlled: s.bool,
-		showTooltip: s.func,
-		closeTooltip: s.func,
-		isVisible: s.bool
+var ln = {
+	className: e.string,
+	children: e.element,
+	tooltipComponent: e.element,
+	tooltipPosition: e.string,
+	wide: e.bool,
+	icon: e.string,
+	width: e.number,
+	controlledProps: e.shape({
+		isControlled: e.bool,
+		showTooltip: e.func,
+		closeTooltip: e.func,
+		isVisible: e.bool
 	}),
-	offsetAdjustments: s.shape({
-		top: s.number,
-		right: s.number,
-		left: s.number
+	offsetAdjustments: e.shape({
+		top: e.number,
+		right: e.number,
+		left: e.number
 	}),
-	styles: s.object,
-	onMouseMoveTooltip: s.func,
-	onMouseLeaveTooltip: s.func
-}, Ie = 375, X = ({ className: e = null, children: t = null, tooltipComponent: n = null, tooltipPosition: r = "right", wide: s = !1, icon: c = "", width: l = Ie, controlledProps: u = {
+	styles: e.object,
+	onMouseMoveTooltip: e.func,
+	onMouseLeaveTooltip: e.func
+}, un = 375, X = ({ className: e = null, children: t = null, tooltipComponent: n = null, tooltipPosition: r = "right", wide: s = !1, icon: c = "", width: l = un, controlledProps: u = {
 	isControlled: !1,
 	showTooltip: () => {},
 	closeTooltip: () => {},
@@ -1280,18 +1284,18 @@ var Fe = {
 	}, N = () => {
 		let { right: e, left: t, total: n } = M(), i = e > t ? e : t;
 		return n < 425 ? n - 10 : r === "bottom" ? l : s ? i > 800 ? 700 : i - 5 : l;
-	}, P = (e, t) => e ? {
-		top: `${w.current.clientHeight + w.current.offsetTop + 8}px`,
-		widthVar: t,
-		left: `${w.current.clientWidth / 2 - 8}px`
-	} : {
-		...E.current,
-		widthVar: t
-	}, F = () => {
+	}, P = () => {
 		if (Object.keys(f).includes("transform") && w.current) r === "bottom" && (T.current = "bottom"), E.current = { width: N() };
 		else if (w.current) {
 			let e = N(), { left: t, total: n, right: i } = M(), a = w.current.offsetTop + d.top, o = n < 700;
-			if (r === "bottom" || o) T.current = "bottom", E.current = { ...P(o, e) };
+			if (r === "bottom" || o) T.current = "bottom", E.current = { ...((e, t) => e ? {
+				top: `${w.current.clientHeight + w.current.offsetTop + 8}px`,
+				widthVar: t,
+				left: `${w.current.clientWidth / 2 - 8}px`
+			} : {
+				...E.current,
+				widthVar: t
+			})(o, e) };
 			else if (r === "right" && i < e) {
 				let n = t - e + w.current.clientWidth;
 				T.current = "smart-bottom-left", E.current = {
@@ -1320,12 +1324,12 @@ var Fe = {
 				};
 			}
 		}
-	}, I = () => {
+	}, F = () => {
 		u.isControlled ? u.showTooltip() : g || y(!0);
-	}, L = () => {
+	}, I = () => {
 		u.isControlled ? u.closeTooltip() : g && y(!1);
-	}, R = u.isControlled && u.isVisible || g || S, z = null;
-	return R && (z = /* @__PURE__ */ b("div", {
+	}, L = u.isControlled && u.isVisible || g || S, R = null;
+	return L && (R = /* @__PURE__ */ b("div", {
 		className: "tooltip-spacer",
 		style: E.current,
 		children: /* @__PURE__ */ b("div", {
@@ -1346,10 +1350,10 @@ var Fe = {
 				})]
 			})
 		})
-	})), i(() => (window.addEventListener("scroll", h(F, 500)), window.addEventListener("resize", h(F, 100)), u.isControlled || document?.getElementById(O)?.addEventListener("mousemove", h(F, 500)), () => {
-		window.removeEventListener("scroll", F), window.removeEventListener("resize", F), u.isControlled || document?.getElementById(O)?.addEventListener("mousemove", F);
+	})), i(() => (window.addEventListener("scroll", h(P, 500)), window.addEventListener("resize", h(P, 100)), u.isControlled || document?.getElementById(O)?.addEventListener("mousemove", h(P, 500)), () => {
+		window.removeEventListener("scroll", P), window.removeEventListener("resize", P), u.isControlled || document?.getElementById(O)?.addEventListener("mousemove", P);
 	}), []), i(() => {
-		F();
+		P();
 	}, [w.current]), /* @__PURE__ */ b("div", {
 		id: O,
 		className: A({
@@ -1365,28 +1369,28 @@ var Fe = {
 				role: "presentation",
 				tabIndex: "0",
 				className: "tooltip__hover-wrapper",
-				onBlur: L,
-				onFocus: I,
-				onKeyPress: I,
-				onMouseEnter: I,
-				onMouseLeave: L,
-				onClick: I,
+				onBlur: I,
+				onFocus: F,
+				onKeyPress: F,
+				onMouseEnter: F,
+				onMouseLeave: I,
+				onClick: F,
 				children: [t, c && D[c]]
-			}), z]
+			}), R]
 		})
 	});
 };
-X.propTypes = Fe;
+X.propTypes = ln;
 // components/infoTooltip/TooltipComponent.jsx
-var Le = {
-	title: s.string.isRequired,
-	children: s.node.isRequired,
-	className: s.string,
-	textAlign: s.shape({
-		title: s.oneOf(["center", "left"]),
-		text: s.oneOf(["center", "left"])
+var dn = {
+	title: e.string.isRequired,
+	children: e.node.isRequired,
+	className: e.string,
+	textAlign: e.shape({
+		title: e.oneOf(["center", "left"]),
+		text: e.oneOf(["center", "left"])
 	})
-}, Re = ({ children: e, title: t, className: n = null, textAlign: r = {
+}, er = ({ children: e, title: t, className: n = null, textAlign: r = {
 	title: "left",
 	text: "left"
 } }) => /* @__PURE__ */ x("div", {
@@ -1399,29 +1403,31 @@ var Le = {
 		children: e
 	})]
 });
-Re.propTypes = Le;
+er.propTypes = dn;
 // helpers/keyboardEventsHelper.js
-var ze = (e, t = [], n = [13, 32]) => (r) => {
+var tr = (e, t = [], n = [13, 32]) => (r) => {
 	n.includes(r.keyCode) && e(...t);
-}, Be = {
-	label: s.string.isRequired,
-	internal: s.string,
-	labelContent: s.element,
-	active: s.bool,
-	enabled: s.bool,
-	switchTab: s.func,
-	className: s.string,
-	tooltip: s.object,
-	count: s.number,
-	tablessStyle: s.bool
-}, Ve = (e) => {
+}, 
+// components/tabs/Tab.jsx
+nr = {
+	label: e.string.isRequired,
+	internal: e.string,
+	labelContent: e.element,
+	active: e.bool,
+	enabled: e.bool,
+	switchTab: e.func,
+	className: e.string,
+	tooltip: e.object,
+	count: e.number,
+	tablessStyle: e.bool
+}, rr = (e) => {
 	let t = a(null), n = () => {
 		e.enabled && (t?.current && t.current?.scrollIntoView && t.current?.scrollIntoView({
 			behavior: "smooth",
 			block: "nearest",
 			inline: "center"
 		}), e.switchTab(e.internal));
-	}, r = ze(n);
+	}, r = tr(n);
 	return /* @__PURE__ */ b("div", {
 		className: `usa-dt-tab__wrapper${e.enabled ? "" : " disabled"}${e.tablessStyle ? " tabless-tab" : ""}${e.active ? " active" : ""}`,
 		children: /* @__PURE__ */ b("div", {
@@ -1441,7 +1447,7 @@ var ze = (e, t = [], n = [13, 32]) => (r) => {
 					children: [
 						/* @__PURE__ */ b("div", {
 							className: "usa-dt-tab__label-text",
-							children: e.label
+							children: e.labelContent || e.label
 						}),
 						e.count >= 0 && /* @__PURE__ */ b("div", {
 							"aria-label": `Count of ${V(e.count)} for ${e.label}`,
@@ -1449,7 +1455,7 @@ var ze = (e, t = [], n = [13, 32]) => (r) => {
 							children: V(e.count)
 						}),
 						e.tooltip && /* @__PURE__ */ b(X, {
-							tooltipComponent: /* @__PURE__ */ b(Re, {
+							tooltipComponent: /* @__PURE__ */ b(er, {
 								title: e.label,
 								children: e.tooltip
 							}),
@@ -1461,72 +1467,77 @@ var ze = (e, t = [], n = [13, 32]) => (r) => {
 		})
 	});
 };
-Ve.propTypes = Be;
+rr.propTypes = nr;
 // components/tabs/Tabs.jsx
-var He = {
-	types: s.arrayOf(s.shape({
-		label: s.string.isRequired,
-		internal: s.string.isRequired,
-		count: s.number,
-		disabled: s.bool,
-		tooltip: s.element
+var ir = {
+	types: e.arrayOf(e.shape({
+		label: e.string.isRequired,
+		labelContent: e.element,
+		internal: e.string.isRequired,
+		count: e.number,
+		disabled: e.bool,
+		tooltip: e.element
 	})).isRequired,
-	active: s.string.isRequired,
-	switchTab: s.func.isRequired,
-	tabsClassName: s.string,
-	tablessStyle: s.bool
-}, Ue = ({ types: e, active: t, switchTab: r, tabsClassName: i, tablessStyle: a }) => {
-	let o = e.map((e) => /* @__PURE__ */ n(Ve, {
+	active: e.string.isRequired,
+	switchTab: e.func.isRequired,
+	tabsClassName: e.string,
+	tablessStyle: e.bool
+}, ar = ({ types: e, active: t, switchTab: n, tabsClassName: r, tablessStyle: i }) => {
+	let a = e.map((e) => /* @__PURE__ */ l(rr, {
 		...e,
 		active: t === e.internal,
-		switchTab: r,
+		switchTab: n,
 		key: `table-type-item-${e.internal}`,
 		enabled: !e.disabled,
-		className: i,
+		className: r,
 		tooltip: e.tooltip,
-		tablessStyle: a
+		tablessStyle: i
 	}));
 	return /* @__PURE__ */ x("div", {
-		className: `usa-dt-tab-list${a ? " tabless-tabs" : ""}`,
+		className: `usa-dt-tab-list${i ? " tabless-tabs" : ""}`,
 		role: "tablist",
 		children: [
-			!a && /* @__PURE__ */ b("div", { className: "usa-dt-tab-list__border-pre-filler" }),
-			o,
+			!i && /* @__PURE__ */ b("div", { className: "usa-dt-tab-list__border-pre-filler" }),
+			a,
 			/* @__PURE__ */ b("div", { className: "usa-dt-tab-list__border-post-filler" })
 		]
 	});
 };
-Ue.propTypes = He;
+ar.propTypes = ir;
 // components/messages/ComingSoon.jsx
-var We = ({ className: e }) => /* @__PURE__ */ b(K, {
+var or = ({ className: e }) => /* @__PURE__ */ b(K, {
 	className: `coming soon ${e}`,
 	title: "Coming Soon",
 	description: "This feature is currently under development."
-}), Ge = (e, t, n) => {
+}), 
+// helpers/informationBoxesHelper.js
+sr = (e, t, n) => {
 	if (e !== 0 && !e) return null;
-	let r = t ? z(e) : V(e);
+	let r = t ? ((e) => d.formatMoney(e, F))(e) : V(e);
 	if (Math.abs(e) > I.MILLION) {
-		let i = ee(e);
-		r = `${t ? B(e / i.unit, 2) : H(e / i.unit, 2)} ${n ? m(i.longLabel) : i.unitLabel}`;
+		let i = B(e);
+		r = `${t ? z(e / i.unit, 2) : H(e / i.unit, 2)} ${n ? m(i.longLabel) : i.unitLabel}`;
 	}
 	return r;
-}, Ke = {
+}, cr = {
 	2: "two",
 	3: "three",
 	4: "four"
-}, qe = { boxes: s.arrayOf(s.shape({
-	type: s.string.isRequired,
-	title: s.oneOfType([s.string, s.element]),
-	amount: s.oneOfType([s.number, s.string]),
-	isMonetary: s.bool,
-	isString: s.bool,
-	subtitle: s.string,
-	subtitleBottom: s.string,
-	isLoading: s.bool
-})) }, Je = ({ boxes: e }) => {
+}, 
+// components/InformationBoxes.jsx
+lr = { boxes: e.arrayOf(e.shape({
+	type: e.string.isRequired,
+	title: e.oneOfType([e.string, e.element]),
+	amount: e.oneOfType([e.number, e.string]),
+	isMonetary: e.bool,
+	isString: e.bool,
+	subtitle: e.string,
+	subtitleBottom: e.string,
+	isLoading: e.bool
+})) }, ur = ({ boxes: e }) => {
 	let [t, n] = o(window.innerWidth > 1200), r = h(() => n(window.innerWidth > 1200));
 	return i(() => (r(), window.addEventListener("resize", r), () => window.removeEventListener("resize", r)), []), /* @__PURE__ */ b("div", {
-		className: `usa-dt-information-boxes ${Ke[e.length]}-boxes`,
+		className: `usa-dt-information-boxes ${cr[e.length]}-boxes`,
 		children: e.map((e) => /* @__PURE__ */ b("div", {
 			className: "usa-dt-information-box",
 			children: /* @__PURE__ */ b("div", {
@@ -1547,7 +1558,7 @@ var We = ({ className: e }) => /* @__PURE__ */ b(K, {
 							children: [
 								e.isLoading && /* @__PURE__ */ b("div", { className: "dot-pulse" }),
 								!e.isLoading && e.isString ? e.amount : "",
-								!e.isLoading && !e.isString && Ge(e.amount, e.isMonetary, t)
+								!e.isLoading && !e.isString && sr(e.amount, e.isMonetary, t)
 							]
 						}),
 						e.subtitleBottom && /* @__PURE__ */ b("div", {
@@ -1560,58 +1571,57 @@ var We = ({ className: e }) => /* @__PURE__ */ b(K, {
 		}, e.type))
 	});
 };
-Je.propTypes = qe;
 // components/SectionHeader.jsx
-function Ye({ icon: t, title: n, overLine: r, description: i, titleTooltip: a, descTooltip: o }) {
+function dr({ icon: e, title: t, overLine: n, description: r, titleTooltip: i, descTooltip: a }) {
 	return /* @__PURE__ */ x("div", {
 		className: "usda-section-title__sectionHeader",
 		children: [
-			t && e.cloneElement(t, { className: "usda-section-title__title-icon" }),
+			e && s.cloneElement(e, { className: "usda-section-title__title-icon" }),
 			/* @__PURE__ */ x("div", {
 				className: "usda-section-title__header",
-				children: [r && /* @__PURE__ */ b("strong", {
+				children: [n && /* @__PURE__ */ b("strong", {
 					className: "usda-section-title__overline",
-					children: r
+					children: n
 				}), /* @__PURE__ */ x("div", {
 					className: "usda-section-title__title",
-					children: [/* @__PURE__ */ b("h3", { children: n }), a.component && /* @__PURE__ */ b(X, {
-						tooltipComponent: a.component,
+					children: [/* @__PURE__ */ b("h3", { children: t }), i.component && /* @__PURE__ */ b(X, {
+						tooltipComponent: i.component,
 						icon: "info",
-						className: `${r ? "has-overline" : ""}`,
-						...a.props
+						className: `${n ? "has-overline" : ""}`,
+						...i.props
 					})]
 				})]
 			}),
-			i && e.cloneElement(i, { className: "usda-section-title__desc has-overline" }),
-			o.component && /* @__PURE__ */ b(X, {
-				tooltipComponent: o.component,
+			r && s.cloneElement(r, { className: "usda-section-title__desc has-overline" }),
+			a.component && /* @__PURE__ */ b(X, {
+				tooltipComponent: a.component,
 				icon: "info",
 				tooltipPosition: "left",
-				...o.props
+				...a.props
 			})
 		]
 	});
 }
-Ye.propTypes = {
-	icon: s.element,
-	title: s.string.isRequired,
-	overLine: s.string,
-	description: s.element,
-	titleTooltip: s.shape({
-		component: s.oneOfType([s.element, s.bool]),
-		props: s.object
+ur.propTypes = lr, dr.propTypes = {
+	icon: e.element,
+	title: e.string.isRequired,
+	overLine: e.string,
+	description: e.element,
+	titleTooltip: e.shape({
+		component: e.oneOfType([e.element, e.bool]),
+		props: e.object
 	}),
-	descTooltip: s.shape({
-		component: s.oneOfType([s.element, s.bool]),
-		props: s.object
+	descTooltip: e.shape({
+		component: e.oneOfType([e.element, e.bool]),
+		props: e.object
 	})
 };
 // components/SectionWrapper.jsx
-var Xe = {
+var ei = {
 	isControlled: !1,
 	toggleExpand: () => {},
 	isExpanded: !1
-}, Ze = ({ title: e, icon: t, children: n, id: r = "", classNames: i = "", isCollapsible: a = !1, isComingSoon: s = !1, controlledProps: c = Xe, defaultExpandedState: l = !0, overLine: u = "", titleTooltip: d = {
+}, ti = ({ title: e, icon: t, children: n, id: r = "", classNames: i = "", isCollapsible: a = !1, isComingSoon: s = !1, controlledProps: c = ei, defaultExpandedState: l = !0, overLine: u = "", titleTooltip: d = {
 	tooltip: null,
 	tooltipProps: {}
 }, descTooltip: f = {
@@ -1627,7 +1637,7 @@ var Xe = {
 		children: [
 			/* @__PURE__ */ x("div", {
 				className: "usda-section-title__container",
-				children: [/* @__PURE__ */ b(Ye, {
+				children: [/* @__PURE__ */ b(dr, {
 					icon: t,
 					title: e,
 					overLine: u,
@@ -1637,7 +1647,7 @@ var Xe = {
 				}), a && /* @__PURE__ */ b(v, {
 					"aria-label": "usda-section-title__expand-icon",
 					tabIndex: 0,
-					onKeyDown: ze(g),
+					onKeyDown: tr(g),
 					className: "usda-section-title__expand-icon",
 					onClick: g,
 					size: "2x",
@@ -1645,67 +1655,67 @@ var Xe = {
 				})]
 			}),
 			/* @__PURE__ */ b("hr", {}),
-			s && _ && /* @__PURE__ */ b(We, {}),
+			s && _ && /* @__PURE__ */ b(or, {}),
 			_ && !s && n
 		]
 	});
 };
-Ze.propTypes = {
-	icon: s.element.isRequired,
-	children: s.element.isRequired,
-	title: s.string.isRequired,
-	defaultExpandedState: s.bool,
-	overLine: s.string,
-	controlledProps: s.shape({
-		isControlled: s.bool.isRequired,
-		toggleExpand: s.func.isRequired,
-		isExpanded: s.bool.isRequired
+ti.propTypes = {
+	icon: e.element.isRequired,
+	children: e.element.isRequired,
+	title: e.string.isRequired,
+	defaultExpandedState: e.bool,
+	overLine: e.string,
+	controlledProps: e.shape({
+		isControlled: e.bool.isRequired,
+		toggleExpand: e.func.isRequired,
+		isExpanded: e.bool.isRequired
 	}),
-	description: s.element,
-	titleTooltip: s.shape({
-		component: s.element,
-		props: s.object
+	description: e.element,
+	titleTooltip: e.shape({
+		component: e.element,
+		props: e.object
 	}),
-	descTooltip: s.shape({
-		component: s.element,
-		props: s.object
+	descTooltip: e.shape({
+		component: e.element,
+		props: e.object
 	}),
-	isCollapsible: s.bool,
-	isComingSoon: s.bool,
-	classNames: s.string,
-	id: s.string
+	isCollapsible: e.bool,
+	isComingSoon: e.bool,
+	classNames: e.string,
+	id: e.string
 };
 // components/Carousel.jsx
-var Qe = { items: s.arrayOf(s.element) }, $e = ({ items: e }) => {
-	let [n, r] = o(1), [s, c] = o(!1), l = a(null), u = a(0), d = a(_()), f = a(null), p = a(null), m = (e) => r(e), h = () => m(n);
+var ni = { items: e.arrayOf(e.element) }, ri = ({ items: e }) => {
+	let [t, n] = o(1), [r, s] = o(!1), l = a(null), u = a(0), d = a(_()), f = a(null), p = a(null), m = (e) => n(e), h = () => m(t);
 	i(() => (window.addEventListener("resize", h), () => window.removeEventListener("resize", h)), []);
 	let g = () => {
 		let t = p.current.offsetWidth, n = Math.round(u.current * -1 / t) + 1;
 		return n > e.length ? 1 : n < 1 ? e.length : n;
 	};
 	i(() => {
-		s || m(g());
-	}, [s]), i(() => {
+		r || m(g());
+	}, [r]), i(() => {
 		if (f.current && p.current) {
-			let e = p.current.offsetWidth, t = (n - 1) * e * -1;
-			u.current = t, f.current.style.transform = `translate(${t}px, 0px)`;
+			let e = p.current.offsetWidth, n = (t - 1) * e * -1;
+			u.current = n, f.current.style.transform = `translate(${n}px, 0px)`;
 		}
 	});
-	let v = () => c(!0), y = () => {
-		l.current = null, c(!1);
+	let v = () => s(!0), y = () => {
+		l.current = null, s(!1);
 	}, S = () => y(), C = (e) => {
 		let t = e - l.current;
 		l.current = e, u.current += t, f.current.style.transform = `translate(${u.current}px, 0px)`;
 	}, w = (e) => {
-		if (!s || !e.touches || !e.touches.length || !f) return;
+		if (!r || !e.touches || !e.touches.length || !f) return;
 		let t = e.touches[0];
 		l.current === null ? l.current = t.pageX : C(t.pageX);
 	}, T = (e) => {
-		e.preventDefault(), c(!0);
+		e.preventDefault(), s(!0);
 	}, E = () => {
-		s && y();
+		r && y();
 	}, D = (e) => {
-		s && (l.current === null ? l.current = e.pageX : C(e.pageX));
+		r && (l.current === null ? l.current = e.pageX : C(e.pageX));
 	}, O = (e) => {
 		e.preventDefault(), m(parseInt(e.target.value, 10));
 	};
@@ -1721,7 +1731,7 @@ var Qe = { items: s.arrayOf(s.element) }, $e = ({ items: e }) => {
 					"An image carousel containing ",
 					`${e.length} item${e.length === 1 ? "" : "s"}`,
 					", with item ",
-					n,
+					t,
 					" shown."
 				]
 			}),
@@ -1740,15 +1750,15 @@ var Qe = { items: s.arrayOf(s.element) }, $e = ({ items: e }) => {
 					role: "presentation",
 					ref: p,
 					children: /* @__PURE__ */ b("div", {
-						className: `usa-dt-carousel-item__list ${s ? "usa-dt-carousel-item__list_dragging" : ""}`,
+						className: `usa-dt-carousel-item__list ${r ? "usa-dt-carousel-item__list_dragging" : ""}`,
 						"aria-live": "polite",
 						ref: f,
-						children: e.map((e, r) => /* @__PURE__ */ b("div", {
+						children: e.map((e, n) => /* @__PURE__ */ b("div", {
 							className: "usa-dt-carousel-item__list-item",
-							"aria-hidden": n !== r + 1,
+							"aria-hidden": t !== n + 1,
 							tabIndex: -1,
-							children: t(e, { className: "usa-dt-carousel-item__item" })
-						}, `${r}-the-list-item`))
+							children: c(e, { className: "usa-dt-carousel-item__item" })
+						}, `${n}-the-list-item`))
 					})
 				})
 			}),
@@ -1758,29 +1768,29 @@ var Qe = { items: s.arrayOf(s.element) }, $e = ({ items: e }) => {
 					className: "usa-dt-carousel-pager__list",
 					role: "menu",
 					"aria-label": "Pagination controls for carousel items",
-					children: e.map((e, t) => /* @__PURE__ */ b("button", {
-						className: `usa-dt-carousel-pager__dot-button ${t + 1 === n ? "usa-dt-carousel-pager__dot-button_active" : ""}`,
-						value: t + 1,
+					children: e.map((e, n) => /* @__PURE__ */ b("button", {
+						className: `usa-dt-carousel-pager__dot-button ${n + 1 === t ? "usa-dt-carousel-pager__dot-button_active" : ""}`,
+						value: n + 1,
 						onClick: O,
-						"aria-label": `Skip to carousel item ${t + 1}`,
-						"aria-checked": t + 1 === n,
+						"aria-label": `Skip to carousel item ${n + 1}`,
+						"aria-checked": n + 1 === t,
 						role: "menuitemradio",
 						children: /* @__PURE__ */ b("div", { className: "usa-dt-carousel-pager__dot-decorator" })
-					}, `${t}-list-item`))
+					}, `${n}-list-item`))
 				})
 			})
 		]
 	});
 };
-$e.propTypes = Qe;
+ri.propTypes = ni;
 // helpers/inPageNavHelper.js
-var et = (e, t) => {
+var ii = (e, t) => {
 	let n = !1, r = !1, i = [...e?.childNodes], a = i[0]?.getBoundingClientRect(), o = i[i.length - 1]?.getBoundingClientRect();
 	return (a.left < 0 || e.scrollLeft > 0) && (n = !0), (o.right > e.clientWidth + t || o.right > e.scrollWidth) && (r = !0), {
 		left: n,
 		right: r
 	};
-}, tt = (e) => {
+}, ai = (e) => {
 	let t = [];
 	return e.childNodes.forEach((e) => {
 		let n = e.getBoundingClientRect();
@@ -1790,24 +1800,26 @@ var et = (e, t) => {
 			width: n.width
 		});
 	}), t;
-}, nt = (e) => {
+}, oi = (e) => {
 	e.current.querySelector("ul").scrollTo({
 		left: "0",
 		behavior: "smooth"
 	});
-}, rt = {
-	sections: s.array,
-	activeSection: s.string,
-	jumpToSection: s.func,
-	detectActiveSection: s.oneOfType([s.bool, s.func]),
-	pageName: s.string
-}, it = (e) => {
-	let { sections: t, jumpToSection: n, pageName: s, detectActiveSection: c } = e, [l, u] = o(e.activeSection), [d, f] = o(window.innerWidth), [p, m] = o(null), [g, _] = o([]), [y, S] = o(!1), [C, w] = o(!1), [T, E] = o(32), [D, O] = o(window.innerWidth < 992), k = a(null), [A, j] = o([]), M = () => {
-		let e = k?.current?.querySelector("ul"), { left: t, right: n } = et(e, T);
-		S(t), w(n);
-	}, N = r((e) => {
+}, 
+// components/InPageNav.jsx
+si = {
+	sections: e.array,
+	activeSection: e.string,
+	jumpToSection: e.func,
+	detectActiveSection: e.oneOfType([e.bool, e.func]),
+	pageName: e.string
+}, ci = (e) => {
+	let { sections: t, jumpToSection: n, pageName: r, detectActiveSection: s } = e, [c, l] = o(e.activeSection), [d, f] = o(window.innerWidth), [p, m] = o(null), [g, _] = o([]), [y, S] = o(!1), [C, w] = o(!1), [T, E] = o(32), [D, O] = o(window.innerWidth < 992), k = a(null), [A, j] = o([]), M = () => {
+		let { left: e, right: t } = ii(k?.current?.querySelector("ul"), T);
+		S(e), w(t);
+	}, N = u((e) => {
 		e.stopPropagation(), M();
-	}), P = r((e) => {
+	}), P = u((e) => {
 		e.stopPropagation();
 		let t = k.current.querySelector("ul"), n = [...t.childNodes], r = {
 			name: "",
@@ -1824,8 +1836,8 @@ var et = (e, t) => {
 				left: e,
 				behavior: "smooth"
 			});
-		} else nt(k);
-	}), F = r((e) => {
+		} else oi(k);
+	}), F = u((e) => {
 		if (e.stopPropagation(), g) {
 			let e = k.current.querySelector("ul"), t = [...e.childNodes], n = {
 				name: "",
@@ -1845,12 +1857,12 @@ var et = (e, t) => {
 						behavior: "smooth"
 					});
 				}
-			} else nt(k);
+			} else oi(k);
 		}
-	}), I = r(() => {
-		let e = k.current.querySelector("ul"), t = tt(e);
+	}), I = u(() => {
+		let e = k.current.querySelector("ul"), t = ai(e);
 		m(e), _(t);
-	}), L = r((e, t) => {
+	}), L = u((e, t) => {
 		e.key === "Enter" && (t === "left" && P(e), t === "right" && F(e));
 	}), R = () => {
 		let e = window.innerWidth;
@@ -1859,18 +1871,18 @@ var et = (e, t) => {
 	i(() => (I(), R(), window.addEventListener("resize", () => R()), () => window.removeEventListener("resize", () => R())), []), i(() => (M(), p?.addEventListener("scrollend", (e) => N(e)), () => p?.removeEventListener("scrollend", (e) => N(e))), [p]);
 	let z = h(() => {
 		let e = t.map((e) => {
-			let t = e.section, n = document.getElementById(`${s}-${t}`);
+			let t = e.section, n = document.getElementById(`${r}-${t}`);
 			if (!n) return null;
-			let r = document.querySelector(".usda-page-header")?.offsetHeight || 0, i = n.offsetTop - r;
+			let i = document.querySelector(".usda-page-header")?.offsetHeight || 0, a = n.offsetTop - i;
 			return {
 				section: t,
-				top: i,
-				bottom: n.offsetHeight + i - r
+				top: a,
+				bottom: n.offsetHeight + a - i
 			};
 		});
 		j(e);
 	}, 100), B = h(() => {
-		let e = window.pageYOffset || document.documentElement.scrollTop, t = e + window.innerHeight, n = l, r = !1, i = [], a = e + 30, o = t - 30;
+		let e = window.pageYOffset || document.documentElement.scrollTop, t = e + window.innerHeight, n = c, r = !1, i = [], a = e + 30, o = t - 30;
 		if (A.forEach((e, t) => {
 			if (e.top <= o && e.bottom >= a) {
 				let n = e.bottom - e.top, s = (Math.min(e.bottom, o) - Math.max(a, e.top)) / n;
@@ -1886,18 +1898,18 @@ var et = (e, t) => {
 			let e = i[i.length - 1];
 			i[i.length - 2].amount < .5 && e.amount === 1 && (n = e.section);
 		}
-		n !== l && u(n);
+		n !== c && l(n);
 	}, 100);
 	return i(() => {
-		c && A.length === 0 && z();
+		s && A.length === 0 && z();
 		let e = () => {
-			z(), c && B();
+			z(), s && B();
 		};
 		return window.addEventListener("scroll", e), window.addEventListener("resize", z), () => {
 			window.removeEventListener("scroll", e), window.removeEventListener("resize", z);
 		};
 	}, [
-		c,
+		s,
 		z,
 		B,
 		A.length
@@ -1921,7 +1933,7 @@ var et = (e, t) => {
 					})
 				}),
 				/* @__PURE__ */ b("ul", { children: t.map((e) => /* @__PURE__ */ b("li", {
-					className: `usda-in-page-nav__element ${e.section === l ? "active" : ""}`,
+					className: `usda-in-page-nav__element ${e.section === c ? "active" : ""}`,
 					children: /* @__PURE__ */ b("a", {
 						role: "button",
 						tabIndex: "0",
@@ -1947,11 +1959,11 @@ var et = (e, t) => {
 		})
 	});
 };
-it.propTypes = rt;
+ci.propTypes = si;
 // components/PageHeader.jsx
-var at = ({ title: t, overLine: n = "", toolBar: r = [], backgroundColor: i = "#1a4480", pageName: a, sections: o, activeSection: s, jumpToSection: c, inPageNav: l = !1 }) => /* @__PURE__ */ x("section", {
+var li = ({ title: e, overLine: t = "", toolBar: n = [], backgroundColor: r = "#1a4480", pageName: i, sections: a, activeSection: o, jumpToSection: c, inPageNav: l = !1 }) => /* @__PURE__ */ x("section", {
 	className: "usda-page-header usda-page-header--sticky",
-	style: { backgroundColor: i },
+	style: { backgroundColor: r },
 	children: [/* @__PURE__ */ x("div", {
 		className: "usda-page-header__container",
 		children: [
@@ -1960,62 +1972,62 @@ var at = ({ title: t, overLine: n = "", toolBar: r = [], backgroundColor: i = "#
 				children: [
 					/* @__PURE__ */ x("div", {
 						className: "usda-page-header__header",
-						children: [n && /* @__PURE__ */ b("strong", {
+						children: [t && /* @__PURE__ */ b("strong", {
 							className: "usda-page-header__overline",
-							children: n
+							children: t
 						}), /* @__PURE__ */ b("div", {
 							className: "usda-page-header__title",
-							children: /* @__PURE__ */ b("h1", { children: t })
+							children: /* @__PURE__ */ b("h1", { children: e })
 						})]
 					}),
 					(() => {
-						let t = r?.find((e) => e?.type.displayName === "Share Icon");
-						return t ? e.cloneElement(t) : null;
+						let e = n?.find((e) => e?.type.displayName === "Share Icon");
+						return e ? s.cloneElement(e) : null;
 					})(),
 					(() => {
-						let t = r?.find((e) => e?.type.displayName === "ATDButton");
-						return t ? e.cloneElement(t) : null;
+						let e = n?.find((e) => e?.type.displayName === "ATDButton");
+						return e ? s.cloneElement(e) : null;
 					})()
 				]
 			}),
 			/* @__PURE__ */ b("hr", {}),
-			r?.length > 0 && /* @__PURE__ */ b("div", {
+			n?.length > 0 && /* @__PURE__ */ b("div", {
 				className: "usda-page-header__toolbar",
-				children: r.map((t) => {
-					let n = `${t.props?.className} ${t.props?.classNames}`, r = `${t.props?.classNames}`;
-					return n ? e.cloneElement(t, { className: `${n} toolbar__item` }) : r ? e.cloneElement(t, { classNames: `${r} toolbar__item` }) : e.cloneElement(t, {
+				children: n.map((e) => {
+					let t = `${e.props?.className} ${e.props?.classNames}`, n = `${e.props?.classNames}`;
+					return t ? s.cloneElement(e, { className: `${t} toolbar__item` }) : n ? s.cloneElement(e, { classNames: `${n} toolbar__item` }) : s.cloneElement(e, {
 						className: "toolbar__item",
 						classNames: "toolbar__item"
 					});
 				})
 			})
 		]
-	}), l && /* @__PURE__ */ b(it, {
+	}), l && /* @__PURE__ */ b(ci, {
 		detectActiveSection: !0,
-		pageName: a,
-		sections: o,
-		activeSection: s,
+		pageName: i,
+		sections: a,
+		activeSection: o,
 		jumpToSection: c
 	})]
 });
-at.propTypes = {
-	stickyBreakPoint: s.number,
-	overLine: s.string,
-	title: s.string.isRequired,
-	toolBar: s.arrayOf(s.element),
-	pageName: s.string,
-	sections: s.array,
-	activeSection: s.string,
-	jumpToSection: s.func
+li.propTypes = {
+	stickyBreakPoint: e.number,
+	overLine: e.string,
+	title: e.string.isRequired,
+	toolBar: e.arrayOf(e.element),
+	pageName: e.string,
+	sections: e.array,
+	activeSection: e.string,
+	jumpToSection: e.func
 };
 // components/DownloadIconButton.jsx
-var ot = {
-	onClick: s.func.isRequired,
-	downloadInFlight: s.bool,
-	tooltipComponent: s.element,
-	isEnabled: s.bool,
-	tooltipPosition: s.string
-}, st = ({ onClick: e, downloadInFlight: t, tooltipComponent: n = null, tooltipPosition: r = "left", isEnabled: i = !0, backgroundColor: a = "#1a4480" }) => {
+var ui = {
+	onClick: e.func.isRequired,
+	downloadInFlight: e.bool,
+	tooltipComponent: e.element,
+	isEnabled: e.bool,
+	tooltipPosition: e.string
+}, di = ({ onClick: e, downloadInFlight: t, tooltipComponent: n = null, tooltipPosition: r = "left", isEnabled: i = !0, backgroundColor: a = "#1a4480" }) => {
 	let o = (n) => {
 		n.preventDefault(), !t && i && e();
 	}, s = t || !i ? " disabled" : "", c = t ? "Preparing Download..." : "Download", l = t ? k : D;
@@ -2060,9 +2072,11 @@ var ot = {
 		})
 	});
 };
-st.displayName = "Download Icon Button", st.propTypes = ot;
+di.displayName = "Download Icon Button", di.propTypes = ui;
 // helpers/fiscalYearHelper.js
-var ct = 2008, lt = (e = ct, t) => [...Array(t - e)].reduce((t, n, r) => (t.push(e + r + 1), t), [e]).sort((e, t) => t - e), ut = (e, t) => Number.isInteger(e) ? t - e : parseInt(t, 10) - parseInt(e, 10), dt = ({ backgroundColor: e, latestFy: t, selectedFy: n = 2020, earliestFy: r = 2017, options: i = [], handleFyChange: a = () => {}, sortFn: o = ut }) => /* @__PURE__ */ x("div", {
+var ea = 2008, ta = (e = ea, t) => [...Array(t - e)].reduce((t, n, r) => (t.push(e + r + 1), t), [e]).sort((e, t) => t - e), 
+// components/FiscalYearPicker.jsx
+na = (e, t) => Number.isInteger(e) ? t - e : parseInt(t, 10) - parseInt(e, 10), ra = ({ backgroundColor: e, latestFy: t, selectedFy: n = 2020, earliestFy: r = 2017, options: i = [], handleFyChange: a = () => {}, sortFn: o = na }) => /* @__PURE__ */ x("div", {
 	className: "usda-fy-picker__container",
 	children: [/* @__PURE__ */ b(W, {
 		backgroundColor: e,
@@ -2077,7 +2091,7 @@ var ct = 2008, lt = (e = ct, t) => [...Array(t - e)].reduce((t, n, r) => (t.push
 		options: i.length ? i.map((e) => ({
 			...e,
 			onClick: a
-		})) : t ? lt(r, t).map((e) => ({
+		})) : t ? ta(r, t).map((e) => ({
 			name: `FY ${e}`,
 			value: `${e}`,
 			onClick: a
@@ -2088,24 +2102,24 @@ var ct = 2008, lt = (e = ct, t) => [...Array(t - e)].reduce((t, n, r) => (t.push
 		}]
 	}), /* @__PURE__ */ b("span", { children: "Fiscal Year" })]
 });
-dt.displayName = "Fiscal Year Picker", dt.propTypes = {
-	backgroundColor: s.string,
-	selectedFy: s.oneOfType([s.number, s.string]),
-	earliestFy: s.number,
-	latestFy: s.number,
-	options: s.arrayOf(s.shape({
-		name: s.oneOfType([s.string, s.number]),
-		value: s.oneOfType([s.string, s.number])
+ra.displayName = "Fiscal Year Picker", ra.propTypes = {
+	backgroundColor: e.string,
+	selectedFy: e.oneOfType([e.number, e.string]),
+	earliestFy: e.number,
+	latestFy: e.number,
+	options: e.arrayOf(e.shape({
+		name: e.oneOfType([e.string, e.number]),
+		value: e.oneOfType([e.string, e.number])
 	})),
-	handleFyChange: s.func,
-	sortFn: s.func
+	handleFyChange: e.func,
+	sortFn: e.func
 };
 // helpers/socialShare.jsx
 var Z = ({ icon: e, title: t }) => /* @__PURE__ */ x(y, { children: [/* @__PURE__ */ b(v, {
 	icon: e,
 	color: "#555",
 	size: "sm"
-}), /* @__PURE__ */ b("span", { children: t })] }), ft = [
+}), /* @__PURE__ */ b("span", { children: t })] }), ia = [
 	{
 		component: /* @__PURE__ */ b(Z, {
 			icon: O,
@@ -2159,20 +2173,22 @@ var Z = ({ icon: e, title: t }) => /* @__PURE__ */ x(y, { children: [/* @__PURE_
 		}),
 		name: "reddit"
 	}
-], pt = {
-	url: s.string.isRequired,
-	classNames: s.string,
-	onShareOptionClick: s.func.isRequired,
-	includedDropdownOptions: s.arrayOf(s.string),
-	colors: s.object,
-	dropdownDirection: s.string,
-	downloadInFlight: s.bool,
-	isEnabled: s.bool,
-	noShareText: s.bool,
-	keepText: s.bool,
-	pickerButtonClassNames: s.string,
-	pickerListClassNames: s.string
-}, mt = ({ includedDropdownOptions: e = [], classNames: t = "", url: n = "", onShareOptionClick: r = () => {}, colors: a = {
+], 
+// components/ShareIcon.jsx
+aa = {
+	url: e.string.isRequired,
+	classNames: e.string,
+	onShareOptionClick: e.func.isRequired,
+	includedDropdownOptions: e.arrayOf(e.string),
+	colors: e.object,
+	dropdownDirection: e.string,
+	downloadInFlight: e.bool,
+	isEnabled: e.bool,
+	noShareText: e.bool,
+	keepText: e.bool,
+	pickerButtonClassNames: e.string,
+	pickerListClassNames: e.string
+}, oa = ({ includedDropdownOptions: e = [], classNames: t = "", url: n = "", onShareOptionClick: r = () => {}, colors: a = {
 	color: "#dfe1e2",
 	backgroundColor: "#1a4480",
 	confirmationBackgroundColor: "#f1f1f1"
@@ -2181,7 +2197,7 @@ var Z = ({ icon: e, title: t }) => /* @__PURE__ */ x(y, { children: [/* @__PURE_
 		Array.from(document.querySelectorAll(".js-dtui-url-for-share-icon")).forEach((e) => {
 			if (e.value.includes(n)) return e.select();
 		}), document.execCommand("copy"), g(!0), r("copy");
-	}, C = ft.filter(({ name: t }) => !e.length || e.includes(t)).map((e) => e.name === "copy" ? {
+	}, C = ia.filter(({ name: t }) => !e.length || e.includes(t)).map((e) => e.name === "copy" ? {
 		...e,
 		onClick: S
 	} : {
@@ -2234,9 +2250,9 @@ var Z = ({ icon: e, title: t }) => /* @__PURE__ */ x(y, { children: [/* @__PURE_
 		]
 	});
 };
-mt.propTypes = pt, mt.displayName = "Share Icon";
+oa.propTypes = aa, oa.displayName = "Share Icon";
 // helpers/pageHeaderHelper.js
-var ht = (e, t = 0) => {
+var sa = (e, t = 0) => {
 	let [n, r] = o(0), [i, a] = o(!1);
 	return [
 		i,
@@ -2251,21 +2267,23 @@ var ht = (e, t = 0) => {
 			r(t);
 		}, 100)
 	];
-}, Q = (e) => e.map((e) => e && e.trim()).filter((e) => e).join(" ");
+}, 
+// helpers/flexGridHelper.js
+Q = (e) => e.map((e) => e && e.trim()).filter((e) => e).join(" ");
 // components/flexGrid/FlexGridContainer.jsx
-function gt({ children: e, className: t, ...n }) {
+function ca({ children: e, className: t, ...n }) {
 	return /* @__PURE__ */ b("div", {
 		className: Q(["usa-dt-flex-grid__container", t]),
 		...n,
 		children: e
 	});
 }
-gt.propTypes = {
-	children: s.node.isRequired,
-	className: s.string
+ca.propTypes = {
+	children: e.node.isRequired,
+	className: e.string
 };
 // components/flexGrid/FlexGridRow.jsx
-var _t = ({ children: e, className: t, hasGutter: n = !1, gutterSize: r, ...i }) => {
+var la = ({ children: e, className: t, hasGutter: n = !1, gutterSize: r, ...i }) => {
 	let a = n ? "usa-dt-flex-grid__gutter" : "", o = A({
 		"usa-dt-flex-grid__gutter-sm": r === "sm",
 		"usa-dt-flex-grid__gutter-lg": r === "lg"
@@ -2281,14 +2299,14 @@ var _t = ({ children: e, className: t, hasGutter: n = !1, gutterSize: r, ...i })
 		children: e
 	});
 };
-_t.propTypes = {
-	children: s.node.isRequired,
-	className: s.string,
-	hasGutter: s.bool,
-	gutterSize: s.oneOf(["sm", "lg"])
+la.propTypes = {
+	children: e.node.isRequired,
+	className: e.string,
+	hasGutter: e.bool,
+	gutterSize: e.oneOf(["sm", "lg"])
 };
 // components/flexGrid/FlexGridCol.jsx
-var vt = ({ children: e, className: t, desktopxl: n, desktop: r, mobile: i, tablet: a, width: o, ...s }) => {
+var ua = ({ children: e, className: t, desktopxl: n, desktop: r, mobile: i, tablet: a, width: o, ...s }) => {
 	let c = Q([...[
 		[null, o],
 		["desktopxl", n],
@@ -2302,65 +2320,65 @@ var vt = ({ children: e, className: t, desktopxl: n, desktop: r, mobile: i, tabl
 		children: e
 	});
 };
-vt.propTypes = {
-	children: s.node,
-	className: s.string,
-	desktopxl: s.oneOfType([
-		s.number,
-		s.oneOf(["auto", "fill"]),
-		s.shape({
-			span: s.oneOfType([s.number, s.oneOf(["auto", "fill"])]),
-			offset: s.oneOfType([s.number, s.string]),
-			order: s.oneOfType([s.number, s.oneOf(["first", "last"])])
+ua.propTypes = {
+	children: e.node,
+	className: e.string,
+	desktopxl: e.oneOfType([
+		e.number,
+		e.oneOf(["auto", "fill"]),
+		e.shape({
+			span: e.oneOfType([e.number, e.oneOf(["auto", "fill"])]),
+			offset: e.oneOfType([e.number, e.string]),
+			order: e.oneOfType([e.number, e.oneOf(["first", "last"])])
 		})
 	]),
-	desktop: s.oneOfType([
-		s.number,
-		s.oneOf(["auto", "fill"]),
-		s.shape({
-			span: s.oneOfType([s.number, s.oneOf(["auto", "fill"])]),
-			offset: s.oneOfType([s.number, s.string]),
-			order: s.oneOfType([s.number, s.oneOf(["first", "last"])])
+	desktop: e.oneOfType([
+		e.number,
+		e.oneOf(["auto", "fill"]),
+		e.shape({
+			span: e.oneOfType([e.number, e.oneOf(["auto", "fill"])]),
+			offset: e.oneOfType([e.number, e.string]),
+			order: e.oneOfType([e.number, e.oneOf(["first", "last"])])
 		})
 	]),
-	tablet: s.oneOfType([
-		s.number,
-		s.oneOf(["auto", "fill"]),
-		s.shape({
-			span: s.oneOfType([s.number, s.oneOf(["auto", "fill"])]),
-			offset: s.oneOfType([s.number, s.string]),
-			order: s.oneOfType([s.number, s.oneOf(["first", "last"])])
+	tablet: e.oneOfType([
+		e.number,
+		e.oneOf(["auto", "fill"]),
+		e.shape({
+			span: e.oneOfType([e.number, e.oneOf(["auto", "fill"])]),
+			offset: e.oneOfType([e.number, e.string]),
+			order: e.oneOfType([e.number, e.oneOf(["first", "last"])])
 		})
 	]),
-	mobile: s.oneOfType([
-		s.number,
-		s.oneOf(["auto", "fill"]),
-		s.shape({
-			span: s.oneOfType([s.number, s.oneOf(["auto", "fill"])]),
-			offset: s.oneOfType([s.number, s.string]),
-			order: s.oneOfType([s.number, s.oneOf(["first", "last"])])
+	mobile: e.oneOfType([
+		e.number,
+		e.oneOf(["auto", "fill"]),
+		e.shape({
+			span: e.oneOfType([e.number, e.oneOf(["auto", "fill"])]),
+			offset: e.oneOfType([e.number, e.string]),
+			order: e.oneOfType([e.number, e.oneOf(["first", "last"])])
 		})
 	]),
-	width: s.oneOfType([
-		s.number,
-		s.oneOf(["auto", "fill"]),
-		s.shape({
-			span: s.oneOfType([s.number, s.oneOf(["auto", "fill"])]),
-			offset: s.oneOfType([s.number, s.string]),
-			order: s.oneOfType([s.number, s.oneOf(["first", "last"])])
+	width: e.oneOfType([
+		e.number,
+		e.oneOf(["auto", "fill"]),
+		e.shape({
+			span: e.oneOfType([e.number, e.oneOf(["auto", "fill"])]),
+			offset: e.oneOfType([e.number, e.string]),
+			order: e.oneOfType([e.number, e.oneOf(["first", "last"])])
 		})
 	])
 };
 // components/cards/CardContainer.jsx
-var yt = {
-	variant: s.string,
-	size: s.string,
-	fill: s.string,
-	height: s.oneOfType([s.string, s.number]),
-	onClick: s.func,
-	onKeyUp: s.func,
-	className: s.oneOfType([s.string, s.object])
-}, bt = ({ variant: e = "", size: t = "md", children: n, fill: r, height: i, className: a = "", onClick: o, onKeyUp: s }) => /* @__PURE__ */ b("div", {
+var da = {
+	variant: e.string,
+	size: e.string,
+	fill: e.string,
+	height: e.oneOfType([e.string, e.number]),
+	onClick: e.func,
+	onKeyUp: e.func,
+	className: e.oneOfType([e.string, e.object])
+}, eo = ({ variant: e = "", size: t = "md", children: n, fill: r, height: i, className: a = "", onClick: o, onKeyUp: s }) => /* @__PURE__ */ b("div", {
 	className: `card-column ${a}`,
 	onClick: o,
 	role: "presentation",
@@ -2375,27 +2393,27 @@ var yt = {
 		children: n
 	})
 });
-bt.propTypes = yt;
+eo.propTypes = da;
 // components/cards/CardBody.jsx
-var xt = {
-	overline: s.string,
-	headline: s.oneOfType([
-		s.string,
-		s.object,
-		s.node
+var to = {
+	overline: e.string,
+	headline: e.oneOfType([
+		e.string,
+		e.object,
+		e.node
 	]),
-	subhead: s.string,
-	text: s.oneOfType([s.string, s.object]),
-	variant: s.string,
-	children: s.oneOfType([
-		s.string,
-		s.object,
-		s.node
+	subhead: e.string,
+	text: e.oneOfType([e.string, e.object]),
+	variant: e.string,
+	children: e.oneOfType([
+		e.string,
+		e.object,
+		e.node
 	]),
-	imageContainerHeight: s.string,
-	customClassName: s.string,
-	onClick: s.func
-}, St = ({ overline: e, headline: t, onClick: n, subhead: r, text: i, variant: a = "", children: o, imageContainerHeight: s, customClassName: c = "" }) => /* @__PURE__ */ x("div", {
+	imageContainerHeight: e.string,
+	customClassName: e.string,
+	onClick: e.func
+}, no = ({ overline: e, headline: t, onClick: n, subhead: r, text: i, variant: a = "", children: o, imageContainerHeight: s, customClassName: c = "" }) => /* @__PURE__ */ x("div", {
 	className: `card__body ${a} ${c}`,
 	style: { height: s ? `calc(100% - ${s} - 12px)` : "" },
 	children: [
@@ -2419,9 +2437,9 @@ var xt = {
 		o
 	]
 });
-St.propTypes = xt;
+no.propTypes = to;
 // helpers/socialShareHelper.js
-var Ct = /* @__PURE__ */ new Set([
+var ro = /* @__PURE__ */ new Set([
 	"redirect",
 	"redirect_url",
 	"next",
@@ -2438,7 +2456,7 @@ var Ct = /* @__PURE__ */ new Set([
 	"user_name",
 	"password",
 	"login"
-]), wt = (e) => {
+]), io = (e) => {
 	if (typeof e != "string" || e.trim() === "") return null;
 	let t = e.trim().replace(/\p{Cf}/gu, ""), n;
 	try {
@@ -2447,32 +2465,34 @@ var Ct = /* @__PURE__ */ new Set([
 		return null;
 	}
 	return n;
-}, Tt = (e) => wt(e) ? e.startsWith("https://www.usaspending.gov/") : !1, Et = (e, t = !0) => {
-	let n = wt(e);
+}, ao = (e, t = !0) => {
+	let n = io(e);
 	return !n || n.protocol !== "https:" || !n.hostname || n.hostname.trim() === "" ? null : (t && n.search && (n.search = n.search.slice(1).split("&").filter((e) => {
 		let [t] = new URLSearchParams(e);
 		if (!t) return !0;
 		let [n, r] = t;
-		return !(Ct.has(n.toLowerCase()) && !Tt(r));
+		return !(ro.has(n.toLowerCase()) && !((e) => io(e) ? e.startsWith("https://www.usaspending.gov/") : !1)(r));
 	}).join("&")), n.href);
-}, Dt = {
-	img: s.string,
-	fill: s.string,
-	variant: s.string,
-	imageContainerHeight: s.string,
-	thumbnail: s.bool,
-	children: s.element,
-	onClick: s.func
-}, Ot = (e) => {
+}, 
+// components/cards/CardHero.jsx
+oo = {
+	img: e.string,
+	fill: e.string,
+	variant: e.string,
+	imageContainerHeight: e.string,
+	thumbnail: e.bool,
+	children: e.element,
+	onClick: e.func
+}, so = (e) => {
 	if (typeof e != "string") return;
 	let t = e.trim(), n = t.replace(/[\s\p{Cf}]/gu, "");
-	if (n === "" || /^([a-z][a-z0-9+.-]*:|[/\\]{2}|\\)/i.test(n)) return Et(e) || void 0;
+	if (n === "" || /^([a-z][a-z0-9+.-]*:|[/\\]{2}|\\)/i.test(n)) return ao(e) || void 0;
 	try {
 		return encodeURI(decodeURI(t));
 	} catch {
 		return encodeURI(t);
 	}
-}, kt = ({ img: e, fill: t, variant: n, imageContainerHeight: r, thumbnail: i, children: a, onClick: o }) => /* @__PURE__ */ b("div", { children: /* @__PURE__ */ b("div", {
+}, co = ({ img: e, fill: t, variant: n, imageContainerHeight: r, thumbnail: i, children: a, onClick: o }) => /* @__PURE__ */ b("div", { children: /* @__PURE__ */ b("div", {
 	className: `card__hero ${n}`,
 	onClick: o,
 	style: {
@@ -2480,15 +2500,15 @@ var Ct = /* @__PURE__ */ new Set([
 		height: `${r}`
 	},
 	children: i ? /* @__PURE__ */ b(y, { children: a }) : /* @__PURE__ */ b("img", {
-		src: Ot(e),
+		src: so(e),
 		role: "presentation",
 		alt: ""
 	})
 }) });
-kt.propTypes = Dt;
+co.propTypes = oo;
 // components/Button.jsx
-var At = {
-	buttonSize: s.oneOf([
+var lo = {
+	buttonSize: e.oneOf([
 		"large",
 		"medium",
 		"small",
@@ -2496,8 +2516,8 @@ var At = {
 		"md",
 		"sm"
 	]).isRequired,
-	backgroundColor: s.oneOf(["light", "dark"]).isRequired,
-	buttonType: s.oneOf([
+	backgroundColor: e.oneOf(["light", "dark"]).isRequired,
+	buttonType: e.oneOf([
 		"primary",
 		"primaryIcon",
 		"secondary",
@@ -2510,17 +2530,17 @@ var At = {
 		"inline",
 		"intext"
 	]).isRequired,
-	copy: s.string.isRequired,
-	image: s.element,
-	textAlignment: s.oneOf(["left", "center"]),
-	imageAlignment: s.oneOf(["left", "right"]),
-	additionalClassnames: s.string,
-	onClick: s.func,
-	onKeyUp: s.func,
-	buttonTitle: s.string.isRequired,
-	disabled: s.bool,
-	maxWidth: s.string,
-	to: s.string
+	copy: e.string.isRequired,
+	image: e.element,
+	textAlignment: e.oneOf(["left", "center"]),
+	imageAlignment: e.oneOf(["left", "right"]),
+	additionalClassnames: e.string,
+	onClick: e.func,
+	onKeyUp: e.func,
+	buttonTitle: e.string.isRequired,
+	disabled: e.bool,
+	maxWidth: e.string,
+	to: e.string
 }, $ = (e) => {
 	let t = "";
 	return e.buttonSize === "large" || e.buttonSize === "lg" ? t += " button__lg " : e.buttonSize === "medium" || e.buttonSize === "md" ? t += " button__md " : (e.buttonSize === "small" || e.buttonSize === "sm") && (t += " button__sm "), e.buttonType === "primary" ? t += " button-type__primary-light " : e.buttonType === "secondary" ? e.backgroundColor === "light" ? t += " button-type__secondary-light " : e.backgroundColor === "dark" && (t += " button-type__secondary-dark ") : e.buttonType === "primaryIcon" ? e.backgroundColor === "light" && e.imageAlignment === "left" && (t += " button-type__primary-left-icon-light ") : e.buttonType === "secondaryIcon" ? e.backgroundColor === "light" ? e.imageAlignment === "left" && (t += " button-type__secondary-left-icon-light ") : e.backgroundColor === "dark" && e.imageAlignment === "left" && (t += " button-type__secondary-left-icon-dark ") : e.buttonType === "tertiary" ? t += " button-type__tertiary-light " : e.buttonType === "tertiaryIcon" ? e.imageAlignment === "left" && e.backgroundColor === "light" && (t += " button-type__tertiary-left-icon-light ") : e.buttonType === "text" ? e.backgroundColor === "light" ? e.imageAlignment === "left" ? t += " button-type__text-left-icon-light " : e.imageAlignment === "right" ? t += " button-type__text-right-icon-light " : t += " button-type__text-light " : e.backgroundColor === "dark" && (e.imageAlignment === "left" ? t += " button-type__text-left-icon-dark " : e.imageAlignment === "right" ? t += " button-type__text-right-icon-dark " : t += " button-type__text-dark ") : e.buttonType === "stacked" ? e.backgroundColor === "light" ? t += " button-type__stacked-icon-light " : e.backgroundColor === "dark" && (t += " button-type__stacked-icon-dark ") : e.buttonType === "icon" ? e.backgroundColor === "light" ? t += " button-type__icon-light " : e.backgroundColor === "dark" && (t += " button-type__icon-dark ") : e.buttonType === "inline" ? e.imageAlignment === "right" && (t += " button-type__inline-right-icon-light ") : e.buttonType === "intext" && (t += " button-type__intext-light "), e.textAlignment === "left" ? t += " button-text__left-align " : e.textAlignment === "center" && (t += " button-text__center-align "), e.additionalClassnames && (t += " ", t += e.additionalClassnames), t.includes("button-type__intext-light") ? /* @__PURE__ */ b("a", {
@@ -2533,7 +2553,7 @@ var At = {
 		style: { maxWidth: e.maxWidth },
 		target: "_blank",
 		rel: "noopener noreferrer",
-		href: Et(e.to),
+		href: ao(e.to),
 		children: e.copy
 	}) : t.includes("left-icon") ? /* @__PURE__ */ x("button", {
 		type: "button",
@@ -2588,28 +2608,30 @@ var At = {
 		children: e.copy
 	});
 };
-$.propTypes = At;
+$.propTypes = lo;
+// helpers/nodeTextHelper.js
+var uo = (e) => typeof e == "string" || typeof e == "number" ? String(e) : Array.isArray(e) ? e.map(uo).join(" ") : s.isValidElement(e) ? uo(e.props?.children) : "", 
 // components/cards/CardButton.jsx
-var jt = {
-	link: s.string,
-	govLink: s.bool,
-	onlyPerformAction: s.bool,
-	action: s.func,
-	text: s.oneOfType([s.string, s.object]),
-	variant: s.string,
-	customClassName: s.string,
-	children: s.oneOfType([s.string, s.object]),
-	disabled: s.bool
-}, Mt = ({ link: e, govLink: t, onlyPerformAction: n = !1, action: r, text: i, variant: a = "secondary", customClassName: o = "", children: s, backgroundColor: c, buttonSize: l, textAlignment: u, disabled: d = !1 }) => {
-	let f = {
+es = {
+	link: e.string,
+	govLink: e.bool,
+	onlyPerformAction: e.bool,
+	action: e.func,
+	text: e.oneOfType([e.string, e.object]),
+	variant: e.string,
+	customClassName: e.string,
+	children: e.oneOfType([e.string, e.object]),
+	disabled: e.bool
+}, ts = ({ link: e, govLink: t, onlyPerformAction: n = !1, action: r, text: i, variant: a = "secondary", customClassName: o = "", children: s, backgroundColor: c, buttonSize: l, textAlignment: u, disabled: d = !1 }) => {
+	let f = ((e) => uo(e).replace(/\s+/g, " ").trim())(i || s), p = {
 		primary: "primary",
 		secondary: "secondary",
 		text: "text"
-	}, p = {
+	}, m = {
 		primary: "card__button--primary",
 		secondary: "card__button--secondary ",
 		text: "card__button--borderless"
-	}, m = (e) => {
+	}, h = (e) => {
 		if (typeof e != "string" || !/^\/(?![/\\])/.test(e)) return null;
 		try {
 			let t = new URL(e, window.location.origin);
@@ -2617,26 +2639,26 @@ var jt = {
 		} catch {
 			return null;
 		}
-	}, h = () => {
-		let t = e ? m(e) || Et(e) : null;
+	}, g = () => {
+		let t = e ? h(e) || ao(e) : null;
 		t && (window.location.href = t), r && r();
-	}, g = (e) => {
-		e.key === "Enter" && h();
 	}, _ = (e) => {
+		e.key === "Enter" && g();
+	}, v = (e) => {
 		e.key === "Enter" && r && r();
-	}, v = () => {
-		h();
+	}, y = () => {
+		g();
 	};
 	return n === !0 ? /* @__PURE__ */ b("div", {
 		className: "card__button",
 		children: /* @__PURE__ */ b($, {
 			additionalClassnames: o,
-			onKeyUp: (e) => _(e),
+			onKeyUp: (e) => v(e),
 			onClick: r,
 			copy: i || s,
-			buttonTitle: i || s,
+			buttonTitle: f,
 			buttonSize: "md",
-			buttonType: f[a] === void 0 ? "secondary" : f[a],
+			buttonType: p[a] === void 0 ? "secondary" : p[a],
 			backgroundColor: "light",
 			textAlignment: "center",
 			disabled: d
@@ -2644,44 +2666,42 @@ var jt = {
 	}) : /* @__PURE__ */ b("div", {
 		className: "card__button",
 		children: t ? /* @__PURE__ */ b("div", {
-			className: `card__button--secondary ${p[a]}`,
+			className: `card__button--secondary ${m[a]}`,
 			children: /* @__PURE__ */ b($, {
-				"aria-label": `${i}`,
 				tabIndex: "0",
 				additionalClassnames: o,
-				onClick: v,
-				onKeyUp: (e) => g(e),
+				onClick: y,
+				onKeyUp: (e) => _(e),
 				copy: i || s,
-				buttonTitle: i || s,
+				buttonTitle: f,
 				buttonSize: l,
 				textAlignment: u,
-				buttonType: f[a] === void 0 ? "secondary" : f[a],
+				buttonType: p[a] === void 0 ? "secondary" : p[a],
 				backgroundColor: c,
 				disabled: d
 			})
 		}) : /* @__PURE__ */ b("div", {
-			className: `${p[a]}`,
+			className: `${m[a]}`,
 			children: /* @__PURE__ */ b($, {
-				"aria-label": `${i}`,
 				tabIndex: "0",
 				additionalClassnames: o,
-				onClick: v,
-				onKeyUp: (e) => g(e),
+				onClick: y,
+				onKeyUp: (e) => _(e),
 				copy: i || s,
-				buttonTitle: i || s,
+				buttonTitle: f,
 				buttonSize: l,
 				textAlignment: u,
-				buttonType: f[a] === void 0 ? "secondary" : f[a],
+				buttonType: p[a] === void 0 ? "secondary" : p[a],
 				backgroundColor: c,
 				disabled: d
 			})
 		})
 	});
 };
-Mt.propTypes = jt;
+ts.propTypes = es;
 // components/NewPicker.jsx
-var Nt = {
-	size: s.oneOf([
+var ns = {
+	size: e.oneOf([
 		"sm",
 		"md",
 		"lg",
@@ -2689,43 +2709,41 @@ var Nt = {
 		"medium",
 		"large"
 	]),
-	label: s.string,
-	leftIcon: s.oneOfType([
-		s.string,
-		s.element,
-		s.object
+	label: e.string,
+	leftIcon: e.oneOfType([
+		e.string,
+		e.element,
+		e.object
 	]),
-	sortFn: s.func,
-	selectedOption: s.oneOfType([s.node, s.string]),
-	classname: s.string,
-	dropdownClassname: s.string,
-	buttonClassname: s.string,
-	minTextWidth: s.string,
-	id: s.string,
-	options: s.arrayOf(s.shape({
-		name: s.oneOfType([
-			s.string,
-			s.node,
-			s.number
+	sortFn: e.func,
+	selectedOption: e.oneOfType([e.node, e.string]),
+	classname: e.string,
+	dropdownClassname: e.string,
+	buttonClassname: e.string,
+	minTextWidth: e.string,
+	id: e.string,
+	options: e.arrayOf(e.shape({
+		name: e.oneOfType([
+			e.string,
+			e.node,
+			e.number
 		]),
-		value: s.any,
-		onClick: s.func,
-		classNames: s.string
+		value: e.any,
+		onClick: e.func,
+		classNames: e.string
 	})),
-	children: s.node,
-	enabled: s.bool,
-	parentWidth: s.number,
-	infoSection: s.bool,
-	infoSectionContent: s.string
-}, Pt = (e, t, n) => e.name === n ? -1 : t.name === n ? 1 : e.name < t.name ? -1 : +(e.name > t.name), Ft = ({ size: e, label: t = "", children: n, leftIcon: r, enabled: s, id: c = "", options: l, selectedOption: u, dropdownClassname: d = "", buttonClassname: f = "", minTextWidth: p = "", classname: m = "", sortFn: h = Pt, parentWidth: g, infoSection: y = !1, infoSectionContent: S = "" }) => {
+	children: e.node,
+	enabled: e.bool,
+	parentWidth: e.number,
+	infoSection: e.bool,
+	infoSectionContent: e.string
+}, rs = (e, t, n) => e.name === n ? -1 : t.name === n ? 1 : e.name < t.name ? -1 : +(e.name > t.name), is = ({ size: e, label: t = "", children: n, leftIcon: r, enabled: s, id: c = "", options: l, selectedOption: u, dropdownClassname: d = "", buttonClassname: f = "", minTextWidth: p = "", classname: m = "", sortFn: h = rs, parentWidth: g, infoSection: y = !1, infoSectionContent: S = "" }) => {
 	let C = a(null), w = a(null), [T, E] = o(!1), [D, O] = o(s || !1), k = "usa-dt-picker__button-icon--svg", A = y ? "310px" : "initial", j = (e) => {
 		e.preventDefault(), E(!T);
 	}, M = (e) => {
 		e.key === "Escape" && T && E(!T);
-	}, N = (e, t) => h(e, t, u), P = (e) => (t) => {
-		e(t), E(!1);
-	}, F = "";
-	return e === "sm" || e === "small" ? F = "-sm" : e === "md" || e === "medium" ? F = "-md" : (e === "lg" || e === "large") && (F = "-lg"), i(() => {
+	}, N = (e, t) => h(e, t, u), P = "";
+	return e === "sm" || e === "small" ? P = "-sm" : e === "md" || e === "medium" ? P = "-md" : (e === "lg" || e === "large") && (P = "-lg"), i(() => {
 		let e = (e) => {
 			T && C.current && !C.current.contains(e.target) && e.target.id !== `${c}-${k}` && e.target.parentNode.id !== `${c}-${k}` && E(!1);
 		};
@@ -2738,12 +2756,12 @@ var Nt = {
 		className: `filter__dropdown-container ${m}`,
 		ref: C,
 		children: [t !== "" && /* @__PURE__ */ b("span", {
-			className: `filter__dropdown-label${F}`,
+			className: `filter__dropdown-label${P}`,
 			children: t
 		}), /* @__PURE__ */ x("div", {
 			className: "filter__dropdown-button-list-container",
 			children: [/* @__PURE__ */ x("button", {
-				className: `filter__dropdown-button${F} ${D ? "enabled" : "not-enabled"} ${f}`,
+				className: `filter__dropdown-button${P} ${D ? "enabled" : "not-enabled"} ${f}`,
 				ref: w,
 				"aria-label": "Filter Dropdown Button",
 				onClick: j,
@@ -2777,14 +2795,16 @@ var Nt = {
 				className: "filter__dropdown__list-info-wrapper",
 				style: { maxWidth: `${g}px` },
 				children: /* @__PURE__ */ x("ul", {
-					className: `filter__dropdown-list${F} ${T ? "" : "hide"} ${D ? "enabled" : "not-enabled"} ${d}`,
+					className: `filter__dropdown-list${P} ${T ? "" : "hide"} ${D ? "enabled" : "not-enabled"} ${d}`,
 					style: {
 						maxWidth: `${g}px`,
 						height: A
 					},
 					children: [l?.sort(N).map((e) => ({
 						...e,
-						onClick: P(e.onClick)
+						onClick: ((e) => (t) => {
+							e(t), E(!1);
+						})(e.onClick)
 					})).map((e) => /* @__PURE__ */ b("li", {
 						className: `filter__dropdown-list-item ${e?.classNames ? e.classNames : ""} ${e.name?.trim() === u?.trim() ? "active" : ""}`,
 						children: /* @__PURE__ */ b("button", {
@@ -2816,5 +2836,5 @@ var Nt = {
 		})]
 	});
 };
-Ft.propTypes = Nt;
-export { $ as Button, St as CardBody, Mt as CardButton, bt as CardContainer, kt as CardHero, $e as Carousel, We as ComingSoon, st as DownloadIconButton, q as ErrorMessage, dt as FiscalYearPicker, vt as FlexGridCol, gt as FlexGridContainer, _t as FlexGridRow, K as GenericMessage, Je as InformationBoxes, J as LoadingMessage, Ft as NewPicker, we as NoResultsMessage, at as PageHeader, le as Pagination, W as Picker, _e as QuarterPicker, xe as SearchBar, Ye as SectionHeader, Ze as SectionWrapper, mt as ShareIcon, Pe as Table, Ue as Tabs, Re as TooltipComponent, X as TooltipWrapper, pe as useCumulativeQuarterPicker, ht as useDynamicStickyClass };
+is.propTypes = ns;
+export { $ as Button, no as CardBody, ts as CardButton, eo as CardContainer, co as CardHero, ri as Carousel, or as ComingSoon, di as DownloadIconButton, q as ErrorMessage, ra as FiscalYearPicker, ua as FlexGridCol, ca as FlexGridContainer, la as FlexGridRow, K as GenericMessage, ur as InformationBoxes, J as LoadingMessage, is as NewPicker, lt as NoResultsMessage, li as PageHeader, ce as Pagination, W as Picker, it as QuarterPicker, ot as SearchBar, dr as SectionHeader, ti as SectionWrapper, oa as ShareIcon, cn as Table, ar as Tabs, er as TooltipComponent, X as TooltipWrapper, et as useCumulativeQuarterPicker, sa as useDynamicStickyClass };

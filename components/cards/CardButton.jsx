@@ -7,6 +7,7 @@ import React from "react";
 import PropTypes from "prop-types";
 import Button from "../Button";
 import sanitizeUrl from '../../helpers/socialShareHelper';
+import { getNodeText } from '../../helpers/nodeTextHelper';
 
 const propTypes = {
     link: PropTypes.string,
@@ -40,6 +41,8 @@ const CardButton = ({
     textAlignment,
     disabled = false
 }) => {
+    // text can be markup, but the button's title and aria-label must be a string
+    const buttonTitle = getNodeText(text || children);
     const variantMapper = {
         primary: "primary",
         secondary: "secondary",
@@ -95,7 +98,7 @@ const CardButton = ({
                     onKeyUp={(e) => handleActionKeyUp(e)}
                     onClick={action}
                     copy={text || children}
-                    buttonTitle={text || children}
+                    buttonTitle={buttonTitle}
                     buttonSize="md"
                     buttonType={variantMapper[variant] === undefined ? "secondary" : variantMapper[variant]}
                     backgroundColor="light"
@@ -110,13 +113,12 @@ const CardButton = ({
             {govLink ? (
                 <div className={`card__button--secondary ${variantMapperStyle[variant]}`}>
                     <Button
-                        aria-label={`${text}`}
                         tabIndex="0"
                         additionalClassnames={customClassName}
                         onClick={handleOnClick}
                         onKeyUp={(e) => handleKeyUp(e)}
                         copy={text || children}
-                        buttonTitle={text || children}
+                        buttonTitle={buttonTitle}
                         buttonSize={buttonSize}
                         textAlignment={textAlignment}
                         buttonType={variantMapper[variant] === undefined ? "secondary" : variantMapper[variant]}
@@ -127,13 +129,12 @@ const CardButton = ({
                 : (
                     <div className={`${variantMapperStyle[variant]}`}>
                         <Button
-                            aria-label={`${text}`}
                             tabIndex="0"
                             additionalClassnames={customClassName}
                             onClick={handleOnClick}
                             onKeyUp={(e) => handleKeyUp(e)}
                             copy={text || children}
-                            buttonTitle={text || children}
+                            buttonTitle={buttonTitle}
                             buttonSize={buttonSize}
                             textAlignment={textAlignment}
                             buttonType={variantMapper[variant] === undefined ? "secondary" : variantMapper[variant]}
